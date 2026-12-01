@@ -14,9 +14,9 @@ Vtop::Vtop(VerilatedContext* _vcontextp__, const char* _vcname__, bool _vcisRoot
     : VerilatedModel{*_vcontextp__}
     , vlSymsp{new Vtop__Syms(contextp(), this, _vcname__, _vcisRoot__)}
     , m_evalLoop{*this, /*convergeLimit:*/ 10000}
-    , a{vlSymsp->vlInst.TOP.__VprimaryPorts.a}
-    , b{vlSymsp->vlInst.TOP.__VprimaryPorts.b}
-    , f{vlSymsp->vlInst.TOP.__VprimaryPorts.f}
+    , clk{vlSymsp->vlInst.TOP.__VprimaryPorts.clk}
+    , rst{vlSymsp->vlInst.TOP.__VprimaryPorts.rst}
+    , led{vlSymsp->vlInst.TOP.__VprimaryPorts.led}
     , rootp{&(vlSymsp->vlInst.TOP)}
 {
     // Register model with the context
@@ -224,6 +224,6 @@ VL_ATTR_COLD void Vtop::traceBaseModel(VerilatedTraceBaseC* tfp, int levels, int
             " use --trace-fst with VerilatedFst object, and --trace-vcd with VerilatedVcd object");
     }
     stfp->spTrace()->addModel(this);
-    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->vlInst.TOP), name(), false, 3);
+    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->vlInst.TOP), name(), false, 4);
     Vtop___024root__trace_register(&(vlSymsp->vlInst.TOP), stfp->spTrace());
 }

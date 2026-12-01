@@ -1,7 +1,18 @@
 module top(
-  input a,
-  input b,
-  output f
+  input clk,
+  input rst,
+  output reg [15:0] led
 );
-  assign f = a ^ b; // 异或逻辑
+  reg [31:0] count;
+  always @(posedge clk) begin
+    if (rst) begin 
+      led <= 1; 
+      count <= 0; 
+    end
+    else begin
+      if (count == 0) 
+        led <= {led[14:0], led[15]}; // 循环左移
+      count <= (count >= 5000000 ? 32'b0 : count + 1); // 降频计数器
+    end
+  end
 endmodule

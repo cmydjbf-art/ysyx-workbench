@@ -22,9 +22,10 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedFst::Buf
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     uint32_t* const oldp VL_ATTR_UNUSED = bufp->oldp(vlSymsp->__Vm_baseCode + 0);
-    bufp->chgBit(oldp+0,(vlSelfRef.__VprimaryPorts.a));
-    bufp->chgBit(oldp+1,(vlSelfRef.__VprimaryPorts.b));
-    bufp->chgBit(oldp+2,(vlSelfRef.__VprimaryPorts.f));
+    bufp->chgBit(oldp+0,(vlSelfRef.__VprimaryPorts.clk));
+    bufp->chgBit(oldp+1,(vlSelfRef.__VprimaryPorts.rst));
+    bufp->chgSData(oldp+2,(vlSelfRef.__VprimaryPorts.led),16);
+    bufp->chgIData(oldp+3,(vlSelfRef.top__DOT__count),32);
 }
 
 void Vtop___024root__trace_cleanup(void* voidSelf, VerilatedFst* /*unused*/) {

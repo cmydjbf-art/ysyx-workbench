@@ -16,17 +16,21 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     // TOP LEVEL PORTS
     union {
         struct {
-            VL_IN8(a,0,0);
-            VL_IN8(b,0,0);
-            VL_OUT8(f,0,0);
+            VL_IN8(clk,0,0);
+            VL_IN8(rst,0,0);
+            VL_OUT16(led,15,0);
         } __VprimaryPorts;
     };
 
     // TRIVIALLY CONSTRUCTIBLE STATE
-    ::CData/*0:0*/ __Vtrigprevexpr___TOP__a__0;
-    ::CData/*0:0*/ __Vtrigprevexpr___TOP__b__0;
+    ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__0;
+    ::CData/*0:0*/ __Vtrigprevexpr___TOP__rst__0;
+    ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__1;
+    ::IData/*31:0*/ top__DOT__count;
     ::VlUnpacked<::QData/*63:0*/, 1> __VstlTriggered;
     ::VlUnpacked<::QData/*63:0*/, 2> __VicoTriggered;
+    ::VlUnpacked<::QData/*63:0*/, 1> __VactTriggered;
+    ::VlUnpacked<::QData/*63:0*/, 1> __VnbaTriggered;
 
     // INTERNAL VARIABLES
     Vtop__Syms* vlSymsp;
