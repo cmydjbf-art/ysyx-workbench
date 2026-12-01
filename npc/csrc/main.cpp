@@ -1,30 +1,28 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <assert.h>
-#include "Vexample.h"    // 改成和 Verilog 模块名一致的头文件
-#include "verilated.h"
+#include <nvboard.h>
+#include "Vtop.h"
+
+// 根据 nm 的输出，nvboard_init 需要一个 int 参数
+void nvboard_init(int); 
+void nvboard_update();
+void nvboard_bind_pin(void *signal, int len, ...);
+
+void nvboard_bind_all_pins(Vtop* top);
 
 int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
+    Vtop* top = new Vtop;
 
-    // 实例化模块，类名是 Vexample
-    Vexample* top = new Vexample;
+    nvboard_bind_all_pins(top);
+    
+    // 这里传入 0 即可
+    nvboard_init(0);
 
-    for (int i = 0; i < 20; i++) {
-        int a = rand() & 1;
-        int b = rand() & 1;
-
-        top->a = a;
-        top->b = b;
+    while (1) {
+        nvboard_update();
         top->eval();
-
-        printf("a = %d, b = %d, f = %d\n", a, b, top->f);
-        assert(top->f == (a ^ b));
     }
 
     top->final();
     delete top;
-
-    printf("Simulation finished successfully!\n");
     return 0;
 }
