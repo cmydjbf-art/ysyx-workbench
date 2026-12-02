@@ -1,7 +1,7 @@
 #include <nvboard.h>
 #include "Vtop.h"
 
-// 声明底层的 NVBoard 函数（保留我们之前填坑的经验）
+// 声明底层的 NVBoard 函数
 void nvboard_init(int); 
 void nvboard_update();
 void nvboard_bind_pin(void *signal, int len, ...);
