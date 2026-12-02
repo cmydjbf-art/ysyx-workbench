@@ -26,11 +26,14 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__rst__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__1;
-    ::IData/*31:0*/ top__DOT__count;
+    ::SData/*15:0*/ top__DOT__led_reg__DOT__din;
+    ::IData/*31:0*/ top__DOT__count_reg__DOT__din;
+    ::IData/*31:0*/ top__DOT__count_reg__DOT__dout;
     ::VlUnpacked<::QData/*63:0*/, 1> __VstlTriggered;
     ::VlUnpacked<::QData/*63:0*/, 2> __VicoTriggered;
     ::VlUnpacked<::QData/*63:0*/, 1> __VactTriggered;
     ::VlUnpacked<::QData/*63:0*/, 1> __VnbaTriggered;
+    ::VlUnpacked<::CData/*0:0*/, 2> __VtraceActivity;
 
     // INTERNAL VARIABLES
     Vtop__Syms* vlSymsp;

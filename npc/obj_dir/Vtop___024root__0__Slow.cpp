@@ -23,11 +23,14 @@ VL_ATTR_COLD void Vtop___024root___eval_initial(Vtop___024root* vlSelf) {
 #ifdef VL_DEBUG
 VL_ATTR_COLD void Vtop___024root___dump_triggers__stl(const ::VlUnpacked<::QData/*63:0*/, 1> &triggers, const ::std::string &tag);
 #endif  // VL_DEBUG
+VL_ATTR_COLD bool Vtop___024root___trigger_anySet__stl(const ::VlUnpacked<::QData/*63:0*/, 1> &in);
 
 VL_ATTR_COLD bool Vtop___024root___eval_stl(Vtop___024root* vlSelf, ::CData/*0:0*/ firstIteration) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_stl\n"); );
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Locals
+    ::CData/*0:0*/ __VstlExecute;
     // Body
     vlSelfRef.__VstlTriggered[0U] = ((0xfffffffffffffffeULL 
                                       & vlSelfRef.__VstlTriggered[0U]) 
@@ -37,7 +40,29 @@ VL_ATTR_COLD bool Vtop___024root___eval_stl(Vtop___024root* vlSelf, ::CData/*0:0
         Vtop___024root___dump_triggers__stl(vlSelfRef.__VstlTriggered, "stl"s);
     }
 #endif
-    return (0U);
+    __VstlExecute = Vtop___024root___trigger_anySet__stl(vlSelfRef.__VstlTriggered);
+    if (__VstlExecute) {
+        {
+            // Inlined CFunc: _eval_body__stl
+            if ((((1ULL & vlSelfRef.__VstlTriggered[0U])) != 0ULL)) {
+                {
+                    // Inlined CFunc: _stl_comb__TOP__0
+                    vlSelfRef.top__DOT__count_reg__DOT__din 
+                        = (((::IData)(1U) + vlSelfRef.top__DOT__count_reg__DOT__dout) 
+                           & (- (::IData)((0x004c4b40U 
+                                           != vlSelfRef.top__DOT__count_reg__DOT__dout))));
+                    vlSelfRef.top__DOT__led_reg__DOT__din 
+                        = ((0x004c4b40U == vlSelfRef.top__DOT__count_reg__DOT__dout)
+                            ? ((0x0000fffeU & ((::IData)(vlSelfRef.__VprimaryPorts.led) 
+                                               << 1U)) 
+                               | (1U & ((::IData)(vlSelfRef.__VprimaryPorts.led) 
+                                        >> 0x0000000fU)))
+                            : (::IData)(vlSelfRef.__VprimaryPorts.led));
+                }
+            }
+        }
+    }
+    return (__VstlExecute);
 }
 
 VL_ATTR_COLD void Vtop___024root___eval_dump_triggers__stl(Vtop___024root* vlSelf) {
@@ -105,8 +130,6 @@ VL_ATTR_COLD void Vtop___024root___eval_final(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
 }
-
-VL_ATTR_COLD bool Vtop___024root___trigger_anySet__stl(const ::VlUnpacked<::QData/*63:0*/, 1> &in);
 
 #ifdef VL_DEBUG
 VL_ATTR_COLD void Vtop___024root___dump_triggers__stl(const ::VlUnpacked<::QData/*63:0*/, 1> &triggers, const ::std::string &tag) {
@@ -181,7 +204,9 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->__VprimaryPorts.clk = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16707436170211756652ull);
     vlSelf->__VprimaryPorts.rst = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 18209466448985614591ull);
     vlSelf->__VprimaryPorts.led = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 14009161575225144129ull);
-    vlSelf->top__DOT__count = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 893189210593458384ull);
+    vlSelf->top__DOT__led_reg__DOT__din = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 6075121027417542052ull);
+    vlSelf->top__DOT__count_reg__DOT__din = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 808418656335680442ull);
+    vlSelf->top__DOT__count_reg__DOT__dout = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 16288807252464242505ull);
     vlSelf->__VstlTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VstlTriggered.data(), sizeof(vlSelf->__VstlTriggered[0]), 1);
     vlSelf->__VicoTriggered[0] = 0;
@@ -193,4 +218,6 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->__Vtrigprevexpr___TOP__clk__1 = 0;
     vlSelf->__VnbaTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VnbaTriggered.data(), sizeof(vlSelf->__VnbaTriggered[0]), 1);
+    vlSelf->__VtraceActivity[0] = 0;
+    VL_UNPACKED_FILL(vlSelf->__VtraceActivity.data(), sizeof(vlSelf->__VtraceActivity[0]), 2);
 }

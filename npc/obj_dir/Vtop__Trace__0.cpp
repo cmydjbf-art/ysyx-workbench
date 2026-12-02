@@ -22,22 +22,30 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedFst::Buf
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     uint32_t* const oldp VL_ATTR_UNUSED = bufp->oldp(vlSymsp->__Vm_baseCode + 0);
-    bufp->chgBit(oldp+0,(vlSelfRef.__VprimaryPorts.clk));
-    bufp->chgBit(oldp+1,(vlSelfRef.__VprimaryPorts.rst));
-    bufp->chgSData(oldp+2,(vlSelfRef.__VprimaryPorts.led),16);
-    bufp->chgIData(oldp+3,(vlSelfRef.top__DOT__count),32);
+    if (VL_UNLIKELY((vlSelfRef.__VtraceActivity[1U]))) {
+        bufp->chgIData(oldp+0,(vlSelfRef.top__DOT__count_reg__DOT__dout),32);
+        bufp->chgIData(oldp+1,((((::IData)(1U) + vlSelfRef.top__DOT__count_reg__DOT__dout) 
+                                & (- (::IData)((0x004c4b40U 
+                                                != vlSelfRef.top__DOT__count_reg__DOT__dout))))),32);
+        bufp->chgBit(oldp+2,((0x004c4b40U == vlSelfRef.top__DOT__count_reg__DOT__dout)));
+    }
+    bufp->chgBit(oldp+3,(vlSelfRef.__VprimaryPorts.clk));
+    bufp->chgBit(oldp+4,(vlSelfRef.__VprimaryPorts.rst));
+    bufp->chgSData(oldp+5,(vlSelfRef.__VprimaryPorts.led),16);
+    bufp->chgSData(oldp+6,(((0x004c4b40U == vlSelfRef.top__DOT__count_reg__DOT__dout)
+                             ? ((0x0000fffeU & ((::IData)(vlSelfRef.__VprimaryPorts.led) 
+                                                << 1U)) 
+                                | (1U & ((::IData)(vlSelfRef.__VprimaryPorts.led) 
+                                         >> 0x0000000fU)))
+                             : (::IData)(vlSelfRef.__VprimaryPorts.led))),16);
 }
 
 void Vtop___024root__trace_cleanup(void* voidSelf, VerilatedFst* /*unused*/) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root__trace_cleanup\n"); );
-    // Locals
-    ::VlUnpacked<::CData/*0:0*/, 1> __VtraceActivity;
-    for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
-        __VtraceActivity[__Vi0] = 0;
-    }
     // Body
     Vtop___024root* const __restrict vlSelf VL_ATTR_UNUSED = static_cast<Vtop___024root*>(voidSelf);
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     vlSymsp->__Vm_activity = false;
-    __VtraceActivity[0U] = 0U;
+    vlSymsp->vlInst.TOP.__VtraceActivity[0U] = 0U;
+    vlSymsp->vlInst.TOP.__VtraceActivity[1U] = 0U;
 }
