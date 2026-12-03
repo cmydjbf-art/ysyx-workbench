@@ -33,9 +33,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     ::SData/*15:0*/ top__DOT__led_reg;
     ::IData/*31:0*/ top__DOT__pc;
     ::IData/*31:0*/ top__DOT__alu_out;
+    ::IData/*31:0*/ top__DOT__imm_ext;
     ::IData/*31:0*/ top__DOT__final_pc;
     ::IData/*31:0*/ top__DOT__i;
-    ::IData/*31:0*/ __Vdfg_Regularize_25;
     ::VlUnpacked<::IData/*31:0*/, 16> top__DOT__regs;
     ::VlUnpacked<::IData/*31:0*/, 16> top__DOT__rom;
     ::VlUnpacked<::QData/*63:0*/, 1> __VstlTriggered;

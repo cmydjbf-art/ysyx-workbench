@@ -1,4 +1,4 @@
-module top(
+		module top(
     input clk,
     input rst,
     output [15:0] led,
@@ -45,7 +45,7 @@ module top(
         rom[2] = 32'h01_3_0_0_00B; // 2: ADDI r3, r0, 11   (r3 = 11，循环上限)
         rom[3] = 32'h02_1_1_2_000; // 3: ADD  r1, r1, r2   (r1 = r1 + r2)
         rom[4] = 32'h01_2_2_0_001; // 4: ADDI r2, r2, 1    (r2 = r2 + 1)
-        rom[5] = 32'h03_0_2_3_FFD; // 5: BNE  r2, r3, -3   (如果 r2 != r3，则跳回第3条指令)
+        rom[5] = 32'h03_0_2_3_FFE; // 5: BNE  r2, r3, -3   (如果 r2 != r3，则跳回第3条指令)
         rom[6] = 32'h04_0_1_0_000; // 6: IO   r1           (输出 r1 到 LED)
         rom[7] = 32'h05_0_0_0_000; // 7: JMP  (停机，死循环)
         // 剩下的指令设为 NOP (0)
@@ -69,16 +69,13 @@ module top(
     assign branch_taken = is_bne && (regs[rs1] != regs[rs2]); // BNE 条件成立
 
     // 下一条指令的 PC 计算
-    assign next_pc = branch_taken ? (pc + {{20{imm[11]}}, imm, 2'b00}) : (pc + 32'd4);
-    // 如果遇到 JMP 指令 (05)，PC 保持不变（死循环停机）
-    // ❌ 原来的：wire final_pc = ...
-    // ✅ 修改后的（加上 31:0）：
-    // ❌ 原来的：wire final_pc = ...
-    // ✅ 修改后的（加上 31:0）：
+   // assign next_pc = branch_taken ? (pc + {{20{imm[11]}}, imm, 2'b00}) : (pc + 32'd4);
+		wire[31:0] imm_ext={{20{imm[11]}},imm};
+		wire[31:0] offset=imm_ext<<2;
+	 // wire [31:0] offset = {{20{imm[11]}}, imm[2:0]};
+		assign next_pc = branch_taken ? (pc + offset) : (pc + 32'd4);
+
     wire [31:0] final_pc = (opcode == 8'h05) ? pc : next_pc;
-    // ==========================================
-    // 4. 时序逻辑：更新 PC、寄存器堆和 LED
-    // ==========================================
     reg [15:0] led_reg;
 
     // 初始化寄存器堆 (r0 固定为 0)
@@ -112,5 +109,4 @@ module top(
     assign debug_inst = inst;
     assign debug_r1   = regs[1];
     assign debug_r2   = regs[2];
-
 endmodule

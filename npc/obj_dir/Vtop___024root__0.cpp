@@ -223,16 +223,14 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     vlSelfRef.__VprimaryPorts.debug_pc = vlSelfRef.top__DOT__pc;
     vlSelfRef.__VprimaryPorts.debug_inst = vlSelfRef.top__DOT__rom
         [(0x0000000fU & (vlSelfRef.top__DOT__pc >> 2U))];
-    vlSelfRef.__Vdfg_Regularize_25 = (((- (::IData)(
-                                                    (1U 
-                                                     & (vlSelfRef.__VprimaryPorts.debug_inst 
-                                                        >> 0x0000000bU)))) 
-                                       << 0x0000000cU) 
-                                      | (0x00000fffU 
-                                         & vlSelfRef.__VprimaryPorts.debug_inst));
+    vlSelfRef.top__DOT__imm_ext = (((- (::IData)((1U 
+                                                  & (vlSelfRef.__VprimaryPorts.debug_inst 
+                                                     >> 0x0000000bU)))) 
+                                    << 0x0000000cU) 
+                                   | (0x00000fffU & vlSelfRef.__VprimaryPorts.debug_inst));
     vlSelfRef.top__DOT__alu_out = (((1U == (vlSelfRef.__VprimaryPorts.debug_inst 
                                             >> 0x00000018U))
-                                     ? vlSelfRef.__Vdfg_Regularize_25
+                                     ? vlSelfRef.top__DOT__imm_ext
                                      : vlSelfRef.top__DOT__regs
                                     [(0x0000000fU & 
                                       (vlSelfRef.__VprimaryPorts.debug_inst 
@@ -254,9 +252,9 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                             [(0x0000000fU 
                                               & (vlSelfRef.__VprimaryPorts.debug_inst 
                                                  >> 0x00000010U))]))
-                                         ? ((vlSelfRef.__Vdfg_Regularize_25 
-                                             << 2U) 
-                                            + vlSelfRef.top__DOT__pc)
+                                         ? (vlSelfRef.top__DOT__pc 
+                                            + (vlSelfRef.top__DOT__imm_ext 
+                                               << 2U))
                                          : ((::IData)(4U) 
                                             + vlSelfRef.top__DOT__pc)));
 }

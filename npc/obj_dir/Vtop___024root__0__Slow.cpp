@@ -26,7 +26,7 @@ VL_ATTR_COLD void Vtop___024root___eval_initial(Vtop___024root* vlSelf) {
         vlSelfRef.top__DOT__rom[2U] = 0x0130000bU;
         vlSelfRef.top__DOT__rom[3U] = 0x02112000U;
         vlSelfRef.top__DOT__rom[4U] = 0x01220001U;
-        vlSelfRef.top__DOT__rom[5U] = 0x03023ffdU;
+        vlSelfRef.top__DOT__rom[5U] = 0x03023ffeU;
         vlSelfRef.top__DOT__rom[6U] = 0x04010000U;
         vlSelfRef.top__DOT__rom[7U] = 0x05000000U;
         vlSelfRef.top__DOT__rom[8U] = 0U;
@@ -100,17 +100,20 @@ VL_ATTR_COLD bool Vtop___024root___eval_stl(Vtop___024root* vlSelf, ::CData/*0:0
                         = vlSelfRef.top__DOT__rom[(0x0000000fU 
                                                    & (vlSelfRef.top__DOT__pc 
                                                       >> 2U))];
-                    vlSelfRef.__Vdfg_Regularize_25 
-                        = (((- (::IData)((1U & (vlSelfRef.__VprimaryPorts.debug_inst 
-                                                >> 0x0000000bU)))) 
-                            << 0x0000000cU) | (0x00000fffU 
-                                               & vlSelfRef.__VprimaryPorts.debug_inst));
+                    vlSelfRef.top__DOT__imm_ext = (
+                                                   ((- (::IData)(
+                                                                 (1U 
+                                                                  & (vlSelfRef.__VprimaryPorts.debug_inst 
+                                                                     >> 0x0000000bU)))) 
+                                                    << 0x0000000cU) 
+                                                   | (0x00000fffU 
+                                                      & vlSelfRef.__VprimaryPorts.debug_inst));
                     vlSelfRef.top__DOT__alu_out = (
                                                    ((1U 
                                                      == 
                                                      (vlSelfRef.__VprimaryPorts.debug_inst 
                                                       >> 0x00000018U))
-                                                     ? vlSelfRef.__Vdfg_Regularize_25
+                                                     ? vlSelfRef.top__DOT__imm_ext
                                                      : vlSelfRef.top__DOT__regs
                                                     [
                                                     (0x0000000fU 
@@ -132,9 +135,15 @@ VL_ATTR_COLD bool Vtop___024root___eval_stl(Vtop___024root* vlSelf, ::CData/*0:0
                                  != vlSelfRef.top__DOT__regs
                                  [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
                                                   >> 0x00000010U))]))
-                              ? ((vlSelfRef.__Vdfg_Regularize_25 
-                                  << 2U) + vlSelfRef.top__DOT__pc)
-                              : ((::IData)(4U) + vlSelfRef.top__DOT__pc)));
+                              ? (vlSelfRef.top__DOT__pc 
+                                 + (vlSelfRef.top__DOT__imm_ext 
+                                    << 2U)) : ((::IData)(4U) 
+                                               + vlSelfRef.top__DOT__pc)));
+                }
+                {
+                    // Inlined CFunc: __VtraceActivitySetAll
+                    vlSelfRef.__VtraceActivity[0U] = 1U;
+                    vlSelfRef.__VtraceActivity[1U] = 1U;
                 }
             }
         }
@@ -291,10 +300,10 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->top__DOT__alu_out = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 13228210308208510599ull);
     vlSelf->top__DOT__rom[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 8666596998187681556ull);
     VL_UNPACKED_FILL(vlSelf->top__DOT__rom.data(), sizeof(vlSelf->top__DOT__rom[0]), 16);
+    vlSelf->top__DOT__imm_ext = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 13257647234791288268ull);
     vlSelf->top__DOT__final_pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 7868252077397000074ull);
     vlSelf->top__DOT__led_reg = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 15502541265148772492ull);
     vlSelf->top__DOT__i = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 9475254379848804810ull);
-    vlSelf->__Vdfg_Regularize_25 = 0;
     vlSelf->__VstlTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VstlTriggered.data(), sizeof(vlSelf->__VstlTriggered[0]), 1);
     vlSelf->__VicoTriggered[0] = 0;
