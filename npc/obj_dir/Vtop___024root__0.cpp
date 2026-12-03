@@ -76,6 +76,7 @@ bool Vtop___024root___eval_inact(Vtop___024root* vlSelf) {
 }
 
 bool Vtop___024root___trigger_anySet__act(const ::VlUnpacked<::QData/*63:0*/, 1> &in);
+void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf);
 void Vtop___024root___trigger_clear__act(::VlUnpacked<::QData/*63:0*/, 1> &out);
 
 bool Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
@@ -90,29 +91,7 @@ bool Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
         {
             // Inlined CFunc: _eval_body__nba
             if ((((1ULL & vlSelfRef.__VnbaTriggered[0U])) != 0ULL)) {
-                {
-                    // Inlined CFunc: _nba_sequent__TOP__0
-                    if (vlSelfRef.__VprimaryPorts.rst) {
-                        vlSelfRef.__VprimaryPorts.led = 1U;
-                        vlSelfRef.top__DOT__count_reg__DOT__dout = 0U;
-                    } else {
-                        vlSelfRef.__VprimaryPorts.led 
-                            = vlSelfRef.top__DOT__led_reg__DOT__din;
-                        vlSelfRef.top__DOT__count_reg__DOT__dout 
-                            = vlSelfRef.top__DOT__count_reg__DOT__din;
-                    }
-                    vlSelfRef.top__DOT__count_reg__DOT__din 
-                        = (((::IData)(1U) + vlSelfRef.top__DOT__count_reg__DOT__dout) 
-                           & (- (::IData)((0x004c4b40U 
-                                           != vlSelfRef.top__DOT__count_reg__DOT__dout))));
-                    vlSelfRef.top__DOT__led_reg__DOT__din 
-                        = ((0x004c4b40U == vlSelfRef.top__DOT__count_reg__DOT__dout)
-                            ? ((0x0000fffeU & ((::IData)(vlSelfRef.__VprimaryPorts.led) 
-                                               << 1U)) 
-                               | (1U & ((::IData)(vlSelfRef.__VprimaryPorts.led) 
-                                        >> 0x0000000fU)))
-                            : (::IData)(vlSelfRef.__VprimaryPorts.led));
-                }
+                Vtop___024root___nba_sequent__TOP__0(vlSelf);
                 vlSelfRef.__VtraceActivity[1U] = 1U;
             }
         }
@@ -171,6 +150,115 @@ bool Vtop___024root___trigger_anySet__act(const ::VlUnpacked<::QData/*63:0*/, 1>
         n = ((::IData)(1U) + n);
     } while ((1U > n));
     return (0U);
+}
+
+void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__0\n"); );
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Locals
+    ::CData/*0:0*/ __Vdly_Set__top__DOT__regs_2;
+    __Vdly_Set__top__DOT__regs_2 = 0;
+    ::IData/*31:0*/ __Vdly_Val__top__DOT__regs_3;
+    __Vdly_Val__top__DOT__regs_3 = 0;
+    ::CData/*3:0*/ __Vdly_Dim0__top__DOT__regs_4;
+    __Vdly_Dim0__top__DOT__regs_4 = 0;
+    ::CData/*0:0*/ __Vdly_Set__top__DOT__regs_5;
+    __Vdly_Set__top__DOT__regs_5 = 0;
+    // Body
+    __Vdly_Set__top__DOT__regs_2 = 0U;
+    __Vdly_Set__top__DOT__regs_5 = 0U;
+    if (vlSelfRef.__VprimaryPorts.rst) {
+        vlSelfRef.top__DOT__i = 0x00000010U;
+        __Vdly_Set__top__DOT__regs_2 = 1U;
+        vlSelfRef.top__DOT__led_reg = 0U;
+        vlSelfRef.top__DOT__pc = 0U;
+    } else {
+        if ((((1U == (vlSelfRef.__VprimaryPorts.debug_inst 
+                      >> 0x00000018U)) | (2U == (vlSelfRef.__VprimaryPorts.debug_inst 
+                                                 >> 0x00000018U))) 
+             & (0U != (0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
+                                      >> 0x00000014U))))) {
+            __Vdly_Val__top__DOT__regs_3 = vlSelfRef.top__DOT__alu_out;
+            __Vdly_Dim0__top__DOT__regs_4 = (0x0000000fU 
+                                             & (vlSelfRef.__VprimaryPorts.debug_inst 
+                                                >> 0x00000014U));
+            __Vdly_Set__top__DOT__regs_5 = 1U;
+        }
+        if ((4U == (vlSelfRef.__VprimaryPorts.debug_inst 
+                    >> 0x00000018U))) {
+            vlSelfRef.top__DOT__led_reg = (0x0000ffffU 
+                                           & vlSelfRef.top__DOT__regs
+                                           [(0x0000000fU 
+                                             & (vlSelfRef.__VprimaryPorts.debug_inst 
+                                                >> 0x00000010U))]);
+        }
+        vlSelfRef.top__DOT__pc = vlSelfRef.top__DOT__final_pc;
+    }
+    if (__Vdly_Set__top__DOT__regs_2) {
+        vlSelfRef.top__DOT__regs[0U] = 0U;
+        vlSelfRef.top__DOT__regs[1U] = 0U;
+        vlSelfRef.top__DOT__regs[2U] = 0U;
+        vlSelfRef.top__DOT__regs[3U] = 0U;
+        vlSelfRef.top__DOT__regs[4U] = 0U;
+        vlSelfRef.top__DOT__regs[5U] = 0U;
+        vlSelfRef.top__DOT__regs[6U] = 0U;
+        vlSelfRef.top__DOT__regs[7U] = 0U;
+        vlSelfRef.top__DOT__regs[8U] = 0U;
+        vlSelfRef.top__DOT__regs[9U] = 0U;
+        vlSelfRef.top__DOT__regs[10U] = 0U;
+        vlSelfRef.top__DOT__regs[11U] = 0U;
+        vlSelfRef.top__DOT__regs[12U] = 0U;
+        vlSelfRef.top__DOT__regs[13U] = 0U;
+        vlSelfRef.top__DOT__regs[14U] = 0U;
+        vlSelfRef.top__DOT__regs[15U] = 0U;
+    }
+    if (__Vdly_Set__top__DOT__regs_5) {
+        vlSelfRef.top__DOT__regs[__Vdly_Dim0__top__DOT__regs_4] 
+            = __Vdly_Val__top__DOT__regs_3;
+    }
+    vlSelfRef.__VprimaryPorts.led = vlSelfRef.top__DOT__led_reg;
+    vlSelfRef.__VprimaryPorts.debug_r1 = vlSelfRef.top__DOT__regs[1U];
+    vlSelfRef.__VprimaryPorts.debug_r2 = vlSelfRef.top__DOT__regs[2U];
+    vlSelfRef.__VprimaryPorts.debug_pc = vlSelfRef.top__DOT__pc;
+    vlSelfRef.__VprimaryPorts.debug_inst = vlSelfRef.top__DOT__rom
+        [(0x0000000fU & (vlSelfRef.top__DOT__pc >> 2U))];
+    vlSelfRef.__Vdfg_Regularize_25 = (((- (::IData)(
+                                                    (1U 
+                                                     & (vlSelfRef.__VprimaryPorts.debug_inst 
+                                                        >> 0x0000000bU)))) 
+                                       << 0x0000000cU) 
+                                      | (0x00000fffU 
+                                         & vlSelfRef.__VprimaryPorts.debug_inst));
+    vlSelfRef.top__DOT__alu_out = (((1U == (vlSelfRef.__VprimaryPorts.debug_inst 
+                                            >> 0x00000018U))
+                                     ? vlSelfRef.__Vdfg_Regularize_25
+                                     : vlSelfRef.top__DOT__regs
+                                    [(0x0000000fU & 
+                                      (vlSelfRef.__VprimaryPorts.debug_inst 
+                                       >> 0x0000000cU))]) 
+                                   + vlSelfRef.top__DOT__regs
+                                   [(0x0000000fU & 
+                                     (vlSelfRef.__VprimaryPorts.debug_inst 
+                                      >> 0x00000010U))]);
+    vlSelfRef.top__DOT__final_pc = ((5U == (vlSelfRef.__VprimaryPorts.debug_inst 
+                                            >> 0x00000018U))
+                                     ? vlSelfRef.top__DOT__pc
+                                     : (((3U == (vlSelfRef.__VprimaryPorts.debug_inst 
+                                                 >> 0x00000018U)) 
+                                         & (vlSelfRef.top__DOT__regs
+                                            [(0x0000000fU 
+                                              & (vlSelfRef.__VprimaryPorts.debug_inst 
+                                                 >> 0x0000000cU))] 
+                                            != vlSelfRef.top__DOT__regs
+                                            [(0x0000000fU 
+                                              & (vlSelfRef.__VprimaryPorts.debug_inst 
+                                                 >> 0x00000010U))]))
+                                         ? ((vlSelfRef.__Vdfg_Regularize_25 
+                                             << 2U) 
+                                            + vlSelfRef.top__DOT__pc)
+                                         : ((::IData)(4U) 
+                                            + vlSelfRef.top__DOT__pc)));
 }
 
 void Vtop___024root___trigger_orInto__act_vec_vec(::VlUnpacked<::QData/*63:0*/, 1> &out, const ::VlUnpacked<::QData/*63:0*/, 1> &in) {

@@ -1,22 +1,17 @@
 #include <nvboard.h>
+#include <stdio.h>    // 必须加这个头文件才能用 printf
 #include "Vtop.h"
 
-// 声明底层的 NVBoard 函数
 void nvboard_init(int); 
 void nvboard_update();
 void nvboard_bind_pin(void *signal, int len, ...);
-
 void nvboard_bind_all_pins(Vtop* top);
 
-// 核心：产生一个时钟周期
 void single_cycle(Vtop* top) {
-    top->clk = 0; 
-    top->eval();   // 下降沿，电路准备
-    top->clk = 1; 
-    top->eval();   // 上升沿，触发器状态更新
+    top->clk = 0; top->eval();
+    top->clk = 1; top->eval();
 }
 
-// 核心：复位函数
 void reset(Vtop* top, int n) {
     top->rst = 1;
     while (n-- > 0) single_cycle(top);
@@ -30,14 +25,22 @@ int main(int argc, char** argv) {
     nvboard_bind_all_pins(top);
     nvboard_init(0);
 
-    reset(top, 10); // 先复位 10 个周期，让电路进入初始状态
+    reset(top, 10);
 
+    int cycle_count = 0;
     while (1) {
-        nvboard_update(); // 刷新板子（看有没有按下复位键）
-        single_cycle(top); // 敲一下时钟节拍，让电路走一步
+        nvboard_update();
+        single_cycle(top);
+        
+        // 每隔 10 个时钟周期打印一次内部状态
+        if (cycle_count++ % 10 == 0) {
+      printf("PC: 0x%08x | Inst: 0x%08x | R1: %d | R2: %d\n", 
+       top->debug_pc, top->debug_inst, top->debug_r1, top->debug_r2);  
+					// 注意：%x 打印十六进制，%d 打印十进制
+        }
+        
+        // 如果你想让它跑完自动停下，可以加个判断
+        // 比如跑到停机指令时 break;
     }
-
-    top->final();
-    delete top;
-    return 0;
+    // ...
 }
