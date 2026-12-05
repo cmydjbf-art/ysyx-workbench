@@ -95,6 +95,8 @@ VL_ATTR_COLD bool Vtop___024root___eval_stl(Vtop___024root* vlSelf, ::CData/*0:0
                         = vlSelfRef.top__DOT__regs[1U];
                     vlSelfRef.__VprimaryPorts.debug_r2 
                         = vlSelfRef.top__DOT__regs[2U];
+                    vlSelfRef.__VprimaryPorts.debug_r3 
+                        = vlSelfRef.top__DOT__regs[3U];
                     vlSelfRef.__VprimaryPorts.led = vlSelfRef.top__DOT__led_reg;
                     vlSelfRef.__VprimaryPorts.debug_inst 
                         = vlSelfRef.top__DOT__rom[(0x0000000fU 
@@ -135,10 +137,11 @@ VL_ATTR_COLD bool Vtop___024root___eval_stl(Vtop___024root* vlSelf, ::CData/*0:0
                                  != vlSelfRef.top__DOT__regs
                                  [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
                                                   >> 0x00000010U))]))
-                              ? (vlSelfRef.top__DOT__pc 
-                                 + (vlSelfRef.top__DOT__imm_ext 
-                                    << 2U)) : ((::IData)(4U) 
-                                               + vlSelfRef.top__DOT__pc)));
+                              ? ((::IData)(4U) + (vlSelfRef.top__DOT__pc 
+                                                  + 
+                                                  (vlSelfRef.top__DOT__imm_ext 
+                                                   << 2U)))
+                              : ((::IData)(4U) + vlSelfRef.top__DOT__pc)));
                 }
                 {
                     // Inlined CFunc: __VtraceActivitySetAll
@@ -294,6 +297,7 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->__VprimaryPorts.debug_inst = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 12972351507137837286ull);
     vlSelf->__VprimaryPorts.debug_r1 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 364892134043585335ull);
     vlSelf->__VprimaryPorts.debug_r2 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 14228944009383761629ull);
+    vlSelf->__VprimaryPorts.debug_r3 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 13297874535189979563ull);
     vlSelf->top__DOT__pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 8764853023528993103ull);
     vlSelf->top__DOT__regs[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 11011625980007630704ull);
     VL_UNPACKED_FILL(vlSelf->top__DOT__regs.data(), sizeof(vlSelf->top__DOT__regs[0]), 16);

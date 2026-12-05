@@ -43,13 +43,48 @@ int main(int argc, char** argv) {
         ref_inst_cycle();
         
         // 3. 比对结果（注意这里要跳过复位或者无效指令的周期）
+
+        // 3. 核心：DiffTest 比对逻辑
+        int error = 0;
         // 假设我们只比 R1 和 R2
-        if (top->debug_r1 != R[1] || top->debug_r2 != R[2]) {
+			  // 3.1 先比 PC（非常关键！）
+				if (top->debug_pc != PC) {
+            printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
+            printf(" -> PC Mismatch! CPU PC = 0x%08x, EMU PC = 0x%08x\n", top->debug_pc, PC);
+            error = 1;
+        }
+				        // 3.2 再比 GPR（如果是 PC 错了，顺便把寄存器也打出来，方便定位）
+        if (!error) {
+            // 这里可以穷举你需要的寄存器
+            if (top->debug_r1 != R[1]) {
+                printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
+                printf(" -> GPR[1] Mismatch! CPU R1 = %d, EMU R1 = %d\n", top->debug_r1, R[1]);
+                error = 1;
+            }
+            if (top->debug_r2 != R[2]) {
+                printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
+                printf(" -> GPR[2] Mismatch! CPU R2 = %d, EMU R2 = %d\n", top->debug_r2, R[2]);
+                error = 1;
+            }
+            if (top->debug_r3 != R[3]) {
+                printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
+                printf(" -> GPR[3] Mismatch! CPU R3 = %d, EMU R3 = %d\n", top->debug_r3, R[3]);
+                error = 1;
+            }
+        }
+
+        if (error) {
+            printf("CPU State: PC=0x%08x, inst=0x%08x\n", top->debug_pc, top->debug_inst);
+            printf("Simulation Stop.\n");
+            break; // 发现不一致，立刻停下！
+        }
+
+       /* if (top->debug_r1 != R[1] || top->debug_r2 != R[2]) {
             printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
             printf("CPU: PC=%d, R1=%d, R2=%d\n", top->debug_pc, top->debug_r1, top->debug_r2);
             printf("EMU: PC=%d, R1=%d, R2=%d\n", PC, R[1], R[2]);
             break; // 发现不一致，立刻停下！
-        }
+        }*/
         
         cycle++;
         if (cycle > 100) {

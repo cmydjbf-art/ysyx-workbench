@@ -56,22 +56,23 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedFst::Buf
     bufp->chgIData(oldp+39,(vlSelfRef.__VprimaryPorts.debug_inst),32);
     bufp->chgIData(oldp+40,(vlSelfRef.__VprimaryPorts.debug_r1),32);
     bufp->chgIData(oldp+41,(vlSelfRef.__VprimaryPorts.debug_r2),32);
-    bufp->chgCData(oldp+42,((vlSelfRef.__VprimaryPorts.debug_inst 
+    bufp->chgIData(oldp+42,(vlSelfRef.__VprimaryPorts.debug_r3),32);
+    bufp->chgCData(oldp+43,((vlSelfRef.__VprimaryPorts.debug_inst 
                              >> 0x00000018U)),8);
-    bufp->chgCData(oldp+43,((0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
-                                            >> 0x00000014U))),4);
     bufp->chgCData(oldp+44,((0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
-                                            >> 0x00000010U))),4);
+                                            >> 0x00000014U))),4);
     bufp->chgCData(oldp+45,((0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
+                                            >> 0x00000010U))),4);
+    bufp->chgCData(oldp+46,((0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
                                             >> 0x0000000cU))),4);
-    bufp->chgSData(oldp+46,((0x00000fffU & vlSelfRef.__VprimaryPorts.debug_inst)),12);
-    bufp->chgIData(oldp+47,(((1U == (vlSelfRef.__VprimaryPorts.debug_inst 
+    bufp->chgSData(oldp+47,((0x00000fffU & vlSelfRef.__VprimaryPorts.debug_inst)),12);
+    bufp->chgIData(oldp+48,(((1U == (vlSelfRef.__VprimaryPorts.debug_inst 
                                      >> 0x00000018U))
                               ? vlSelfRef.top__DOT__imm_ext
                               : vlSelfRef.top__DOT__regs
                              [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
                                               >> 0x0000000cU))])),32);
-    bufp->chgIData(oldp+48,((((1U == (vlSelfRef.__VprimaryPorts.debug_inst 
+    bufp->chgIData(oldp+49,((((1U == (vlSelfRef.__VprimaryPorts.debug_inst 
                                       >> 0x00000018U))
                                ? vlSelfRef.top__DOT__imm_ext
                                : vlSelfRef.top__DOT__regs
@@ -80,13 +81,13 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedFst::Buf
                              + vlSelfRef.top__DOT__regs
                              [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
                                               >> 0x00000010U))])),32);
-    bufp->chgBit(oldp+49,(((1U == (vlSelfRef.__VprimaryPorts.debug_inst 
+    bufp->chgBit(oldp+50,(((1U == (vlSelfRef.__VprimaryPorts.debug_inst 
                                    >> 0x00000018U)) 
                            | (2U == (vlSelfRef.__VprimaryPorts.debug_inst 
                                      >> 0x00000018U)))));
-    bufp->chgBit(oldp+50,((3U == (vlSelfRef.__VprimaryPorts.debug_inst 
+    bufp->chgBit(oldp+51,((3U == (vlSelfRef.__VprimaryPorts.debug_inst 
                                   >> 0x00000018U))));
-    bufp->chgBit(oldp+51,(((3U == (vlSelfRef.__VprimaryPorts.debug_inst 
+    bufp->chgBit(oldp+52,(((3U == (vlSelfRef.__VprimaryPorts.debug_inst 
                                    >> 0x00000018U)) 
                            & (vlSelfRef.top__DOT__regs
                               [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
@@ -94,7 +95,7 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedFst::Buf
                               != vlSelfRef.top__DOT__regs
                               [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
                                                >> 0x00000010U))]))));
-    bufp->chgIData(oldp+52,((((3U == (vlSelfRef.__VprimaryPorts.debug_inst 
+    bufp->chgIData(oldp+53,((((3U == (vlSelfRef.__VprimaryPorts.debug_inst 
                                       >> 0x00000018U)) 
                               & (vlSelfRef.top__DOT__regs
                                  [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
@@ -102,11 +103,12 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedFst::Buf
                                  != vlSelfRef.top__DOT__regs
                                  [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
                                                   >> 0x00000010U))]))
-                              ? (vlSelfRef.top__DOT__pc 
-                                 + (vlSelfRef.top__DOT__imm_ext 
-                                    << 2U)) : ((::IData)(4U) 
-                                               + vlSelfRef.top__DOT__pc))),32);
-    bufp->chgIData(oldp+53,(((5U == (vlSelfRef.__VprimaryPorts.debug_inst 
+                              ? ((::IData)(4U) + (vlSelfRef.top__DOT__pc 
+                                                  + 
+                                                  (vlSelfRef.top__DOT__imm_ext 
+                                                   << 2U)))
+                              : ((::IData)(4U) + vlSelfRef.top__DOT__pc))),32);
+    bufp->chgIData(oldp+54,(((5U == (vlSelfRef.__VprimaryPorts.debug_inst 
                                      >> 0x00000018U))
                               ? vlSelfRef.top__DOT__pc
                               : (((3U == (vlSelfRef.__VprimaryPorts.debug_inst 
@@ -119,10 +121,12 @@ void Vtop___024root__trace_chg_0_sub_0(Vtop___024root* vlSelf, VerilatedFst::Buf
                                      [(0x0000000fU 
                                        & (vlSelfRef.__VprimaryPorts.debug_inst 
                                           >> 0x00000010U))]))
-                                  ? (vlSelfRef.top__DOT__pc 
-                                     + (vlSelfRef.top__DOT__imm_ext 
-                                        << 2U)) : ((::IData)(4U) 
-                                                   + vlSelfRef.top__DOT__pc)))),32);
+                                  ? ((::IData)(4U) 
+                                     + (vlSelfRef.top__DOT__pc 
+                                        + (vlSelfRef.top__DOT__imm_ext 
+                                           << 2U)))
+                                  : ((::IData)(4U) 
+                                     + vlSelfRef.top__DOT__pc)))),32);
 }
 
 void Vtop___024root__trace_chg_dtype____0(Vtop___024root* vlSelf, VerilatedFst::Buffer* bufp, uint32_t offset, const ::VlUnpacked<::IData/*31:0*/, 16>& __VdtypeVar) {

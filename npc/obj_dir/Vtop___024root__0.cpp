@@ -220,6 +220,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     vlSelfRef.__VprimaryPorts.led = vlSelfRef.top__DOT__led_reg;
     vlSelfRef.__VprimaryPorts.debug_r1 = vlSelfRef.top__DOT__regs[1U];
     vlSelfRef.__VprimaryPorts.debug_r2 = vlSelfRef.top__DOT__regs[2U];
+    vlSelfRef.__VprimaryPorts.debug_r3 = vlSelfRef.top__DOT__regs[3U];
     vlSelfRef.__VprimaryPorts.debug_pc = vlSelfRef.top__DOT__pc;
     vlSelfRef.__VprimaryPorts.debug_inst = vlSelfRef.top__DOT__rom
         [(0x0000000fU & (vlSelfRef.top__DOT__pc >> 2U))];
@@ -252,9 +253,10 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                             [(0x0000000fU 
                                               & (vlSelfRef.__VprimaryPorts.debug_inst 
                                                  >> 0x00000010U))]))
-                                         ? (vlSelfRef.top__DOT__pc 
-                                            + (vlSelfRef.top__DOT__imm_ext 
-                                               << 2U))
+                                         ? ((::IData)(4U) 
+                                            + (vlSelfRef.top__DOT__pc 
+                                               + (vlSelfRef.top__DOT__imm_ext 
+                                                  << 2U)))
                                          : ((::IData)(4U) 
                                             + vlSelfRef.top__DOT__pc)));
 }

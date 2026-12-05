@@ -6,7 +6,8 @@
     output [31:0] debug_pc,
     output [31:0] debug_inst,
     output [31:0] debug_r1,
-    output [31:0] debug_r2
+    output [31:0] debug_r2,
+		output [31:0] debug_r3
 );
 
     // ==========================================
@@ -73,8 +74,9 @@
 		wire[31:0] imm_ext={{20{imm[11]}},imm};
 		wire[31:0] offset=imm_ext<<2;
 	 // wire [31:0] offset = {{20{imm[11]}}, imm[2:0]};
-		assign next_pc = branch_taken ? (pc + offset) : (pc + 32'd4);
-
+	//	assign next_pc = branch_taken ? (pc + offset) : (pc + 32'd4);
+    // 🚨 故意注入错误：跳转地址偏移多加 4
+		assign next_pc = branch_taken ? (pc + offset + 32'd4) : (pc + 32'd4);
     wire [31:0] final_pc = (opcode == 8'h05) ? pc : next_pc;
     reg [15:0] led_reg;
 
@@ -109,4 +111,5 @@
     assign debug_inst = inst;
     assign debug_r1   = regs[1];
     assign debug_r2   = regs[2];
+		assign debug_r3		= regs[3];
 endmodule
