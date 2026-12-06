@@ -21,39 +21,39 @@ VL_ATTR_COLD void Vtop___024root___eval_initial(Vtop___024root* vlSelf) {
     // Body
     {
         // Inlined CFunc: _eval_initial__TOP
-        vlSelfRef.top__DOT__rom[0U] = 0x01100000U;
-        vlSelfRef.top__DOT__rom[1U] = 0x01200001U;
-        vlSelfRef.top__DOT__rom[2U] = 0x0130000bU;
-        vlSelfRef.top__DOT__rom[3U] = 0x02112000U;
-        vlSelfRef.top__DOT__rom[4U] = 0x01220001U;
-        vlSelfRef.top__DOT__rom[5U] = 0x03023ffeU;
-        vlSelfRef.top__DOT__rom[6U] = 0x04010000U;
-        vlSelfRef.top__DOT__rom[7U] = 0x05000000U;
-        vlSelfRef.top__DOT__rom[8U] = 0U;
-        vlSelfRef.top__DOT__rom[9U] = 0U;
-        vlSelfRef.top__DOT__rom[10U] = 0U;
-        vlSelfRef.top__DOT__rom[11U] = 0U;
-        vlSelfRef.top__DOT__rom[12U] = 0U;
-        vlSelfRef.top__DOT__rom[13U] = 0U;
-        vlSelfRef.top__DOT__rom[14U] = 0U;
-        vlSelfRef.top__DOT__rom[15U] = 0U;
-        vlSelfRef.top__DOT__regs[0U] = 0U;
-        vlSelfRef.top__DOT__regs[1U] = 0U;
-        vlSelfRef.top__DOT__regs[2U] = 0U;
-        vlSelfRef.top__DOT__regs[3U] = 0U;
-        vlSelfRef.top__DOT__regs[4U] = 0U;
-        vlSelfRef.top__DOT__regs[5U] = 0U;
-        vlSelfRef.top__DOT__regs[6U] = 0U;
-        vlSelfRef.top__DOT__regs[7U] = 0U;
-        vlSelfRef.top__DOT__regs[8U] = 0U;
-        vlSelfRef.top__DOT__regs[9U] = 0U;
-        vlSelfRef.top__DOT__regs[10U] = 0U;
-        vlSelfRef.top__DOT__regs[11U] = 0U;
-        vlSelfRef.top__DOT__regs[12U] = 0U;
-        vlSelfRef.top__DOT__regs[13U] = 0U;
-        vlSelfRef.top__DOT__regs[14U] = 0U;
-        vlSelfRef.top__DOT__regs[15U] = 0U;
-        vlSelfRef.top__DOT__i = 0x00000010U;
+        vlSelfRef.top__DOT__rf[0U] = 0U;
+        vlSelfRef.top__DOT__rf[1U] = 0U;
+        vlSelfRef.top__DOT__rf[2U] = 0U;
+        vlSelfRef.top__DOT__rf[3U] = 0U;
+        vlSelfRef.top__DOT__rf[4U] = 0U;
+        vlSelfRef.top__DOT__rf[5U] = 0U;
+        vlSelfRef.top__DOT__rf[6U] = 0U;
+        vlSelfRef.top__DOT__rf[7U] = 0U;
+        vlSelfRef.top__DOT__rf[8U] = 0U;
+        vlSelfRef.top__DOT__rf[9U] = 0U;
+        vlSelfRef.top__DOT__rf[10U] = 0U;
+        vlSelfRef.top__DOT__rf[11U] = 0U;
+        vlSelfRef.top__DOT__rf[12U] = 0U;
+        vlSelfRef.top__DOT__rf[13U] = 0U;
+        vlSelfRef.top__DOT__rf[14U] = 0U;
+        vlSelfRef.top__DOT__rf[15U] = 0U;
+        vlSelfRef.top__DOT__rf[16U] = 0U;
+        vlSelfRef.top__DOT__rf[17U] = 0U;
+        vlSelfRef.top__DOT__rf[18U] = 0U;
+        vlSelfRef.top__DOT__rf[19U] = 0U;
+        vlSelfRef.top__DOT__rf[20U] = 0U;
+        vlSelfRef.top__DOT__rf[21U] = 0U;
+        vlSelfRef.top__DOT__rf[22U] = 0U;
+        vlSelfRef.top__DOT__rf[23U] = 0U;
+        vlSelfRef.top__DOT__rf[24U] = 0U;
+        vlSelfRef.top__DOT__rf[25U] = 0U;
+        vlSelfRef.top__DOT__rf[26U] = 0U;
+        vlSelfRef.top__DOT__rf[27U] = 0U;
+        vlSelfRef.top__DOT__rf[28U] = 0U;
+        vlSelfRef.top__DOT__rf[29U] = 0U;
+        vlSelfRef.top__DOT__rf[30U] = 0U;
+        vlSelfRef.top__DOT__rf[31U] = 0U;
+        vlSelfRef.top__DOT__i = 0x00000020U;
     }
     {
         // Inlined CFunc: __VtraceActivitySetAll
@@ -66,6 +66,7 @@ VL_ATTR_COLD void Vtop___024root___eval_initial(Vtop___024root* vlSelf) {
 VL_ATTR_COLD void Vtop___024root___dump_triggers__stl(const ::VlUnpacked<::QData/*63:0*/, 1> &triggers, const ::std::string &tag);
 #endif  // VL_DEBUG
 VL_ATTR_COLD bool Vtop___024root___trigger_anySet__stl(const ::VlUnpacked<::QData/*63:0*/, 1> &in);
+VL_ATTR_COLD void Vtop___024root___stl_comb__TOP__0(Vtop___024root* vlSelf);
 
 VL_ATTR_COLD bool Vtop___024root___eval_stl(Vtop___024root* vlSelf, ::CData/*0:0*/ firstIteration) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___eval_stl\n"); );
@@ -87,62 +88,7 @@ VL_ATTR_COLD bool Vtop___024root___eval_stl(Vtop___024root* vlSelf, ::CData/*0:0
         {
             // Inlined CFunc: _eval_body__stl
             if ((((1ULL & vlSelfRef.__VstlTriggered[0U])) != 0ULL)) {
-                {
-                    // Inlined CFunc: _stl_comb__TOP__0
-                    vlSelfRef.__VprimaryPorts.debug_pc 
-                        = vlSelfRef.top__DOT__pc;
-                    vlSelfRef.__VprimaryPorts.debug_r1 
-                        = vlSelfRef.top__DOT__regs[1U];
-                    vlSelfRef.__VprimaryPorts.debug_r2 
-                        = vlSelfRef.top__DOT__regs[2U];
-                    vlSelfRef.__VprimaryPorts.debug_r3 
-                        = vlSelfRef.top__DOT__regs[3U];
-                    vlSelfRef.__VprimaryPorts.led = vlSelfRef.top__DOT__led_reg;
-                    vlSelfRef.__VprimaryPorts.debug_inst 
-                        = vlSelfRef.top__DOT__rom[(0x0000000fU 
-                                                   & (vlSelfRef.top__DOT__pc 
-                                                      >> 2U))];
-                    vlSelfRef.top__DOT__imm_ext = (
-                                                   ((- (::IData)(
-                                                                 (1U 
-                                                                  & (vlSelfRef.__VprimaryPorts.debug_inst 
-                                                                     >> 0x0000000bU)))) 
-                                                    << 0x0000000cU) 
-                                                   | (0x00000fffU 
-                                                      & vlSelfRef.__VprimaryPorts.debug_inst));
-                    vlSelfRef.top__DOT__alu_out = (
-                                                   ((1U 
-                                                     == 
-                                                     (vlSelfRef.__VprimaryPorts.debug_inst 
-                                                      >> 0x00000018U))
-                                                     ? vlSelfRef.top__DOT__imm_ext
-                                                     : vlSelfRef.top__DOT__regs
-                                                    [
-                                                    (0x0000000fU 
-                                                     & (vlSelfRef.__VprimaryPorts.debug_inst 
-                                                        >> 0x0000000cU))]) 
-                                                   + vlSelfRef.top__DOT__regs
-                                                   [
-                                                   (0x0000000fU 
-                                                    & (vlSelfRef.__VprimaryPorts.debug_inst 
-                                                       >> 0x00000010U))]);
-                    vlSelfRef.top__DOT__final_pc = 
-                        ((5U == (vlSelfRef.__VprimaryPorts.debug_inst 
-                                 >> 0x00000018U)) ? vlSelfRef.top__DOT__pc
-                          : (((3U == (vlSelfRef.__VprimaryPorts.debug_inst 
-                                      >> 0x00000018U)) 
-                              & (vlSelfRef.top__DOT__regs
-                                 [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
-                                                  >> 0x0000000cU))] 
-                                 != vlSelfRef.top__DOT__regs
-                                 [(0x0000000fU & (vlSelfRef.__VprimaryPorts.debug_inst 
-                                                  >> 0x00000010U))]))
-                              ? ((::IData)(4U) + (vlSelfRef.top__DOT__pc 
-                                                  + 
-                                                  (vlSelfRef.top__DOT__imm_ext 
-                                                   << 2U)))
-                              : ((::IData)(4U) + vlSelfRef.top__DOT__pc)));
-                }
+                Vtop___024root___stl_comb__TOP__0(vlSelf);
                 {
                     // Inlined CFunc: __VtraceActivitySetAll
                     vlSelfRef.__VtraceActivity[0U] = 1U;
@@ -248,6 +194,110 @@ VL_ATTR_COLD bool Vtop___024root___trigger_anySet__stl(const ::VlUnpacked<::QDat
     return (0U);
 }
 
+void Vtop___024root____Vdpiimwrap_top__DOT__pmem_read_TOP(::IData/*31:0*/ raddr, ::IData/*31:0*/ &pmem_read__Vfuncrtn);
+
+VL_ATTR_COLD void Vtop___024root___stl_comb__TOP__0(Vtop___024root* vlSelf) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___stl_comb__TOP__0\n"); );
+    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Body
+    vlSelfRef.__VprimaryPorts.debug_pc = vlSelfRef.top__DOT__pc;
+    vlSelfRef.__VprimaryPorts.debug_r2 = vlSelfRef.top__DOT__rf[2U];
+    vlSelfRef.__VprimaryPorts.debug_r3 = vlSelfRef.top__DOT__rf[3U];
+    vlSelfRef.__VprimaryPorts.debug_r10 = vlSelfRef.top__DOT__rf[10U];
+    vlSelfRef.__VprimaryPorts.debug_r11 = vlSelfRef.top__DOT__rf[11U];
+    vlSelfRef.__VprimaryPorts.debug_r1 = vlSelfRef.top__DOT__rf[1U];
+    Vtop___024root____Vdpiimwrap_top__DOT__pmem_read_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.__Vfunc_top__DOT__pmem_read__Vfuncout_0);
+    vlSelfRef.top__DOT__inst = vlSelfRef.__Vfunc_top__DOT__pmem_read__Vfuncout_0;
+    vlSelfRef.__VprimaryPorts.led = (0x0000ffffU & vlSelfRef.__VprimaryPorts.debug_r1);
+    vlSelfRef.__VprimaryPorts.debug_inst = vlSelfRef.top__DOT__inst;
+    vlSelfRef.top__DOT__rdata1 = ((0U == (0x0000001fU 
+                                          & (vlSelfRef.top__DOT__inst 
+                                             >> 0x0000000fU)))
+                                   ? 0U : vlSelfRef.top__DOT__rf
+                                  [(0x0000001fU & (vlSelfRef.top__DOT__inst 
+                                                   >> 0x0000000fU))]);
+    vlSelfRef.top__DOT__rdata2 = ((0U == (0x0000001fU 
+                                          & (vlSelfRef.top__DOT__inst 
+                                             >> 0x00000014U)))
+                                   ? 0U : vlSelfRef.top__DOT__rf
+                                  [(0x0000001fU & (vlSelfRef.top__DOT__inst 
+                                                   >> 0x00000014U))]);
+    vlSelfRef.top__DOT__alu_out = ((0x37U == (0x0000007fU 
+                                              & vlSelfRef.top__DOT__inst))
+                                    ? (0xfffff000U 
+                                       & vlSelfRef.top__DOT__inst)
+                                    : ((0x33U == (0x0000007fU 
+                                                  & vlSelfRef.top__DOT__inst))
+                                        ? (vlSelfRef.top__DOT__rdata1 
+                                           + vlSelfRef.top__DOT__rdata2)
+                                        : (vlSelfRef.top__DOT__rdata1 
+                                           + (((- (::IData)(
+                                                            (vlSelfRef.top__DOT__inst 
+                                                             >> 0x0000001fU))) 
+                                               << 0x0000000cU) 
+                                              | ((0x00000fe0U 
+                                                  & (vlSelfRef.top__DOT__inst 
+                                                     >> 0x00000014U)) 
+                                                 | (0x0000001fU 
+                                                    & ((0x23U 
+                                                        == 
+                                                        (0x0000007fU 
+                                                         & vlSelfRef.top__DOT__inst))
+                                                        ? 
+                                                       (vlSelfRef.top__DOT__inst 
+                                                        >> 7U)
+                                                        : 
+                                                       (vlSelfRef.top__DOT__inst 
+                                                        >> 0x00000014U))))))));
+    if ((3U == (0x0000007fU & vlSelfRef.top__DOT__inst))) {
+        Vtop___024root____Vdpiimwrap_top__DOT__pmem_read_TOP(vlSelfRef.top__DOT__alu_out, vlSelfRef.top__DOT____VlemCall_0__pmem_read);
+        vlSelfRef.top__DOT____VlemCond_1 = vlSelfRef.top__DOT____VlemCall_0__pmem_read;
+    } else {
+        vlSelfRef.top__DOT____VlemCond_1 = 0U;
+    }
+    vlSelfRef.top__DOT__mem_rdata = vlSelfRef.top__DOT____VlemCond_1;
+    vlSelfRef.top__DOT__wdata = ((0x67U == (0x0000007fU 
+                                            & vlSelfRef.top__DOT__inst))
+                                  ? ((::IData)(4U) 
+                                     + vlSelfRef.top__DOT__pc)
+                                  : ((::IData)((0x00002003U 
+                                                == 
+                                                (0x0000707fU 
+                                                 & vlSelfRef.top__DOT__inst)))
+                                      ? vlSelfRef.top__DOT__mem_rdata
+                                      : ((::IData)(
+                                                   (0x00004003U 
+                                                    == 
+                                                    (0x0000707fU 
+                                                     & vlSelfRef.top__DOT__inst)))
+                                          ? ((0U == 
+                                              (3U & vlSelfRef.top__DOT__alu_out))
+                                              ? (0x000000ffU 
+                                                 & vlSelfRef.top__DOT__mem_rdata)
+                                              : ((1U 
+                                                  == 
+                                                  (3U 
+                                                   & vlSelfRef.top__DOT__alu_out))
+                                                  ? 
+                                                 (0x000000ffU 
+                                                  & (vlSelfRef.top__DOT__mem_rdata 
+                                                     >> 8U))
+                                                  : 
+                                                 ((2U 
+                                                   == 
+                                                   (3U 
+                                                    & vlSelfRef.top__DOT__alu_out))
+                                                   ? 
+                                                  (0x000000ffU 
+                                                   & (vlSelfRef.top__DOT__mem_rdata 
+                                                      >> 0x00000010U))
+                                                   : 
+                                                  (vlSelfRef.top__DOT__mem_rdata 
+                                                   >> 0x00000018U))))
+                                          : vlSelfRef.top__DOT__alu_out)));
+}
+
 bool Vtop___024root___trigger_anySet__ico(const ::VlUnpacked<::QData/*63:0*/, 2> &in);
 
 #ifdef VL_DEBUG
@@ -292,22 +342,25 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     const uint64_t __VscopeHash = VL_MURMUR64_HASH(vlSelf->vlNamep);
     vlSelf->__VprimaryPorts.clk = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16707436170211756652ull);
     vlSelf->__VprimaryPorts.rst = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 18209466448985614591ull);
-    vlSelf->__VprimaryPorts.led = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 14009161575225144129ull);
     vlSelf->__VprimaryPorts.debug_pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 4804012649788666537ull);
     vlSelf->__VprimaryPorts.debug_inst = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 12972351507137837286ull);
     vlSelf->__VprimaryPorts.debug_r1 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 364892134043585335ull);
     vlSelf->__VprimaryPorts.debug_r2 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 14228944009383761629ull);
     vlSelf->__VprimaryPorts.debug_r3 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 13297874535189979563ull);
+    vlSelf->__VprimaryPorts.debug_r10 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 6170008972710909072ull);
+    vlSelf->__VprimaryPorts.debug_r11 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 7094170943383743323ull);
+    vlSelf->__VprimaryPorts.led = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 14009161575225144129ull);
     vlSelf->top__DOT__pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 8764853023528993103ull);
-    vlSelf->top__DOT__regs[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 11011625980007630704ull);
-    VL_UNPACKED_FILL(vlSelf->top__DOT__regs.data(), sizeof(vlSelf->top__DOT__regs[0]), 16);
-    vlSelf->top__DOT__alu_out = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 13228210308208510599ull);
-    vlSelf->top__DOT__rom[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 8666596998187681556ull);
-    VL_UNPACKED_FILL(vlSelf->top__DOT__rom.data(), sizeof(vlSelf->top__DOT__rom[0]), 16);
-    vlSelf->top__DOT__imm_ext = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 13257647234791288268ull);
-    vlSelf->top__DOT__final_pc = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 7868252077397000074ull);
-    vlSelf->top__DOT__led_reg = VL_SCOPED_RAND_RESET_I(16, __VscopeHash, 15502541265148772492ull);
+    vlSelf->top__DOT__inst = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 4033626345969658743ull);
+    vlSelf->top__DOT__rf[0] = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 3632831444475581239ull);
+    VL_UNPACKED_FILL(vlSelf->top__DOT__rf.data(), sizeof(vlSelf->top__DOT__rf[0]), 32);
     vlSelf->top__DOT__i = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 9475254379848804810ull);
+    vlSelf->top__DOT__rdata1 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 12275060777207994323ull);
+    vlSelf->top__DOT__rdata2 = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 16962670634133904117ull);
+    vlSelf->top__DOT__alu_out = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 13228210308208510599ull);
+    vlSelf->top__DOT__mem_rdata = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 12534830169871998339ull);
+    vlSelf->top__DOT__wdata = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 11938134829075462375ull);
+    vlSelf->__Vfunc_top__DOT__pmem_read__Vfuncout_0 = 0;
     vlSelf->__VstlTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VstlTriggered.data(), sizeof(vlSelf->__VstlTriggered[0]), 1);
     vlSelf->__VicoTriggered[0] = 0;

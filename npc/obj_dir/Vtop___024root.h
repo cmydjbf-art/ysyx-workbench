@@ -18,12 +18,14 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
         struct {
             VL_IN8(clk,0,0);
             VL_IN8(rst,0,0);
-            VL_OUT16(led,15,0);
             VL_OUT(debug_pc,31,0);
             VL_OUT(debug_inst,31,0);
             VL_OUT(debug_r1,31,0);
             VL_OUT(debug_r2,31,0);
             VL_OUT(debug_r3,31,0);
+            VL_OUT(debug_r10,31,0);
+            VL_OUT(debug_r11,31,0);
+            VL_OUT16(led,15,0);
         } __VprimaryPorts;
     };
 
@@ -31,14 +33,18 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__rst__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__1;
-    ::SData/*15:0*/ top__DOT__led_reg;
+    ::IData/*31:0*/ top__DOT____VlemCond_1;
+    ::IData/*31:0*/ top__DOT____VlemCall_0__pmem_read;
     ::IData/*31:0*/ top__DOT__pc;
-    ::IData/*31:0*/ top__DOT__alu_out;
-    ::IData/*31:0*/ top__DOT__imm_ext;
-    ::IData/*31:0*/ top__DOT__final_pc;
+    ::IData/*31:0*/ top__DOT__inst;
     ::IData/*31:0*/ top__DOT__i;
-    ::VlUnpacked<::IData/*31:0*/, 16> top__DOT__regs;
-    ::VlUnpacked<::IData/*31:0*/, 16> top__DOT__rom;
+    ::IData/*31:0*/ top__DOT__rdata1;
+    ::IData/*31:0*/ top__DOT__rdata2;
+    ::IData/*31:0*/ top__DOT__alu_out;
+    ::IData/*31:0*/ top__DOT__mem_rdata;
+    ::IData/*31:0*/ top__DOT__wdata;
+    ::IData/*31:0*/ __Vfunc_top__DOT__pmem_read__Vfuncout_0;
+    ::VlUnpacked<::IData/*31:0*/, 32> top__DOT__rf;
     ::VlUnpacked<::QData/*63:0*/, 1> __VstlTriggered;
     ::VlUnpacked<::QData/*63:0*/, 2> __VicoTriggered;
     ::VlUnpacked<::QData/*63:0*/, 1> __VactTriggered;

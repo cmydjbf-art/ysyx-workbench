@@ -8,7 +8,7 @@ void Vtop__Syms__ctor(Vtop__Syms* vlSymsp, const char* namep) {
     // Setup top module instance
     VL_INPLACE_CONSTRUCT(vlSymsp->vlInst.TOP, vlSymsp, namep);
     // Check resources
-    Verilated::stackCheck(25);
+    Verilated::stackCheck(30);
     // Setup names of the model and of its top module instances
     vlSymsp->__Vm_topNames[0] = vlSymsp->name();
     vlSymsp->__Vm_topNames[1] = vlSymsp->__Vm_isRoot ? Verilated::catName(vlSymsp->name(), "top") : vlSymsp->name();
@@ -17,6 +17,8 @@ void Vtop__Syms__ctor(Vtop__Syms* vlSymsp, const char* namep) {
     vlSymsp->_vm_contextp__->timeunit(-12);
     vlSymsp->_vm_contextp__->timeprecision(-12);
     // Setup each module's pointers to their submodules
+    // Setup export functions - final: 0
+    // Setup export functions - final: 1
 }
 
 Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, Vtop* modelp, const char* namep, bool isRoot)

@@ -1,97 +1,165 @@
 #include <nvboard.h>
 #include <stdio.h>
+#include <stdint.h>
 #include "Vtop.h"
 
+// NVBoard 的外部声明
 void nvboard_init(int); 
 void nvboard_update();
 void nvboard_bind_pin(void *signal, int len, ...);
 void nvboard_bind_all_pins(Vtop* top);
-// 引入 sEMU 的函数
+
+// ==========================================================
+// 🚨 这里是 E5 新增的核心：内存模型与 DPI-C 实现
+// ==========================================================
 extern "C" {
-    void ref_init();
-    void ref_inst_cycle();
-    extern uint32_t PC;
-    extern uint32_t R[16];
+    // 64KB 内存
+    uint8_t M[0x10000] = {0};
+    
+    // 标志位：判断程序是否结束
+    bool program_halted = false;
+
+    // 供 Verilog 调用的读内存函数
+    /*int pmem_read(int raddr) {
+        raddr = raddr & ~0x3u; // 强制 4 字节对齐
+        // 拼装 32 位小端序数据
+        return M[raddr] | (M[raddr+1] << 8) | (M[raddr+2] << 16) | (M[raddr+3] << 24);
+    }
+
+    // 供 Verilog 调用的写内存函数
+    void pmem_write(int waddr, int wdata, char wmask) {
+        waddr = waddr & ~0x3u; // 强制 4 字节对齐
+        // wmask 表示字节掩码，sw 传 0xF，sb 传 0x1、0x2、0x4 或 0x8
+        if (wmask & 0x1) M[waddr+0] = wdata & 0xFF;
+        if (wmask & 0x2) M[waddr+1] = (wdata >> 8) & 0xFF;
+        if (wmask & 0x4) M[waddr+2] = (wdata >> 16) & 0xFF;
+        if (wmask & 0x8) M[waddr+3] = (wdata >> 24) & 0xFF;
+    }*/
+		int pmem_read(int raddr) {
+        raddr = raddr & ~0x3u;
+        // 🛡️ 边界保护
+        if (raddr < 0 || raddr >= 0x10000) return 0;
+
+        return M[raddr] | (M[raddr+1] << 8) | (M[raddr+2] << 16) | (M[raddr+3] << 24);
+    }
+
+    void pmem_write(int waddr, int wdata, char wmask) {
+        waddr = waddr & ~0x3u;
+        // 🛡️ 边界保护
+        if (waddr < 0 || waddr >= 0x10000) return;
+
+        if (wmask & 0x1) M[waddr+0] = wdata & 0xFF;
+        if (wmask & 0x2) M[waddr+1] = (wdata >> 8) & 0xFF;
+        if (wmask & 0x4) M[waddr+2] = (wdata >> 16) & 0xFF;
+        if (wmask & 0x8) M[waddr+3] = (wdata >> 24) & 0xFF;
+    }
+
+
+    // 遇到 ebreak 指令时，Verilog 会调用这个函数通知 C++
+    void set_halt() {
+        program_halted = true;
+    }
 }
 
-// ... nvboard 的绑定声明 ...
-
+// ==========================================================
+// 主函数
+// ==========================================================
 int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
     Vtop* top = new Vtop;
-    
+
+    // 1. 初始化 NVBoard
     nvboard_bind_all_pins(top);
     nvboard_init(0);
+
+    // 2. 装载测试程序到内存 M 中
+    // 机器码：
+    // 0x00: addi x1, x0, 10  -> 0x00A00093
+    // 0x04: addi x2, x1, 20  -> 0x01408113
+    // 0x08: ebreak           -> 0x00100073
+    uint32_t program[] = {
+       /* 0x00A00093, 
+        0x01408113, 
+        0x00100073*/
+				/*0x123450b7,
+        0x00001137,
+        0x002081b3,
+        0x00100073*/
+				/*0x01400513, 
+        0x010000e7, 
+        0x00c000e7, 
+        0x00c00067, 
+        0x00a50513, 
+        0x00008067*/
+				0x123450b7, // lui x1, 0x12345
+        0x67808093, // addi x1, x1, 0x678 (x1 = 0x12345678)
+        0x10102023, // sw x1, 256(x0) (存入内存 0x100)
+        0x10002103, // lw x2, 256(x0) (x2 = 0x12345678)
+        0x10004183, // lbu x3, 256(x0) (读第0字节，x3 = 0x78)
+        0x10104203, // lbu x4, 257(x0) (读第1字节，x4 = 0x56)
+        0x10204283, // lbu x5, 258(x0) (读第2字节，x5 = 0x34)
+        0x10304303, // lbu x6, 259(x0) (读第3字节，x6 = 0x12)
+        0x09000393, // addi x7, x0, 0x90 (x7 = 0x90)
+        0x107001a3, // sb x7, 259(x0)  (改写第3字节)
+        0x0ab00413, // addi x8, x0, 0xab
+        0x10800123, // sb x8, 258(x0)  (改写第2字节)
+        0x0cd00493, // addi x9, x0, 0xcd
+        0x109000a3, // sb x9, 257(x0)  (改写第1字节)
+        0x0ef00513, // addi x10, x0, 0xef
+        0x10a00023, // sb x10, 256(x0) (改写第0字节)
+        0x10002583, // lw x11, 256(x0) (重新读出 x11)
+        0x00100073  // ebreak	
+    };
     
-    // 初始化硬件复位
+    // 将机器码写入 M 数组（小端序）
+    for (int i = 0; i < sizeof(program)/ sizeof(program[0]); i++) {
+        uint32_t inst = program[i];
+        int addr = i * 4;
+        M[addr]   = inst & 0xFF;
+        M[addr+1] = (inst >> 8) & 0xFF;
+        M[addr+2] = (inst >> 16) & 0xFF;
+        M[addr+3] = (inst >> 24) & 0xFF;
+    }
+
+    // 3. 硬件复位
     top->rst = 1;
     for(int i=0; i<10; i++) { top->clk=0; top->eval(); top->clk=1; top->eval(); }
     top->rst = 0;
-    
-    // 初始化软件 REF
-    ref_init();
 
+    printf("--- 开始 NPC 仿真 ---\n");
+
+    // 4. 仿真主循环
     int cycle = 0;
-    while (1) {
+    while (!program_halted && cycle < 50) { // 防止死循环
         nvboard_update();
         
-        // 1. 硬件走一拍
+        // 硬件走一拍
         top->clk = 0; top->eval();
         top->clk = 1; top->eval();
         
-        // 2. 软件走一拍
-        ref_inst_cycle();
-        
-        // 3. 比对结果（注意这里要跳过复位或者无效指令的周期）
-
-        // 3. 核心：DiffTest 比对逻辑
-        int error = 0;
-        // 假设我们只比 R1 和 R2
-			  // 3.1 先比 PC（非常关键！）
-				if (top->debug_pc != PC) {
-            printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
-            printf(" -> PC Mismatch! CPU PC = 0x%08x, EMU PC = 0x%08x\n", top->debug_pc, PC);
-            error = 1;
-        }
-				        // 3.2 再比 GPR（如果是 PC 错了，顺便把寄存器也打出来，方便定位）
-        if (!error) {
-            // 这里可以穷举你需要的寄存器
-            if (top->debug_r1 != R[1]) {
-                printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
-                printf(" -> GPR[1] Mismatch! CPU R1 = %d, EMU R1 = %d\n", top->debug_r1, R[1]);
-                error = 1;
-            }
-            if (top->debug_r2 != R[2]) {
-                printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
-                printf(" -> GPR[2] Mismatch! CPU R2 = %d, EMU R2 = %d\n", top->debug_r2, R[2]);
-                error = 1;
-            }
-            if (top->debug_r3 != R[3]) {
-                printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
-                printf(" -> GPR[3] Mismatch! CPU R3 = %d, EMU R3 = %d\n", top->debug_r3, R[3]);
-                error = 1;
-            }
-        }
-
-        if (error) {
-            printf("CPU State: PC=0x%08x, inst=0x%08x\n", top->debug_pc, top->debug_inst);
-            printf("Simulation Stop.\n");
-            break; // 发现不一致，立刻停下！
-        }
-
-       /* if (top->debug_r1 != R[1] || top->debug_r2 != R[2]) {
-            printf("\n[ERROR] DiffTest Failed at cycle %d!\n", cycle);
-            printf("CPU: PC=%d, R1=%d, R2=%d\n", top->debug_pc, top->debug_r1, top->debug_r2);
-            printf("EMU: PC=%d, R1=%d, R2=%d\n", PC, R[1], R[2]);
-            break; // 发现不一致，立刻停下！
-        }*/
+        // 打印当前 CPU 状态
+        printf("Cycle %d: PC = 0x%02x, inst = 0x%08x\n", cycle, top->debug_pc, top->debug_inst);
         
         cycle++;
-        if (cycle > 100) {
-            printf("DiffTest Passed 100 cycles!\n");
-            break;
-        }
     }
-    
+
+    if (program_halted) { 
+       /* printf("--- 检测 到 ebreak，程序正常结束 ---\n");
+        printf("x1 = %d (期望 10)\n", top->debug_r1);
+        printf("x2 = %d (期望 30)\n", top->debug_r2);*/
+				printf("--- 检测到 ebreak，程序正常结束 ---\n");
+        /*printf("x1 = 0x%08x (期望 0x12345000)\n", top->debug_r1);
+        printf("x2 = 0x%08x (期望 0x00001000)\n", top->debug_r2);
+        printf("x3 = 0x%08x  (期望 0x12346000)\n", top->debug_r3); */
+    } else {
+        printf("--- 仿真超时或异常退出 ---\n");
+    }
+	  printf("--- 仿真结束 ---\n");
+    // 把 x1 和 x10 的打印放在 if-else 外面
+    //printf("x1  (ra) = %d (期望 12)\n", top->debug_r1);
+    printf("x11 (a0) = 0x%08x (期望 0x90abcdef)\n", top->debug_r11);
+
+    top->final();
+    delete top;
     return 0;
 }

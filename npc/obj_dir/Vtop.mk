@@ -37,6 +37,8 @@ VM_MODPREFIX = Vtop
 VM_PREFIX = Vtop
 # Design header include, for '#include VM_PREFIX_INCLUDE' (from --prefix)
 VM_PREFIX_INCLUDE = <Vtop.h>
+# DPI header include, for '#include VM_PREFIX_INCLUDE_DPI'; undefined if no DPI
+VM_PREFIX_INCLUDE_DPI = <Vtop__Dpi.h>
 # User CFLAGS (from -CFLAGS on Verilator command line)
 VM_USER_CFLAGS = \
   -I/home/sisi/ysyx-workbench/nvboard/include -I/usr/include/SDL2 \
@@ -54,7 +56,6 @@ VM_USER_LDLIBS_FILES = \
 VM_USER_CLASSES = \
   auto_bind \
   main \
-  sEMU \
 
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
@@ -74,8 +75,6 @@ VPATH += $(VM_USER_DIR)
 auto_bind.o: build/auto_bind.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 main.o: csrc/main.cpp 
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
-sEMU.o: csrc/sEMU.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 
 ### Link rules... (from --exe)

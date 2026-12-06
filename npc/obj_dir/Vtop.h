@@ -9,6 +9,7 @@
 #define VERILATED_VTOP_H_  // guard
 
 #include "verilated.h"
+#include "svdpi.h"
 
 class Vtop__Syms;
 class Vtop___024root;
@@ -34,12 +35,14 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop VL_NOT_FINAL : public VerilatedModel {
     // propagate new values into/out from the Verilated model.
     VL_IN8(&clk,0,0);
     VL_IN8(&rst,0,0);
-    VL_OUT16(&led,15,0);
     VL_OUT(&debug_pc,31,0);
     VL_OUT(&debug_inst,31,0);
     VL_OUT(&debug_r1,31,0);
     VL_OUT(&debug_r2,31,0);
     VL_OUT(&debug_r3,31,0);
+    VL_OUT(&debug_r10,31,0);
+    VL_OUT(&debug_r11,31,0);
+    VL_OUT16(&led,15,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.
