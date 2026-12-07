@@ -91,7 +91,7 @@ module top(
     // ==========================================
     always @(posedge clk) begin
         if (rst) begin
-            pc <= 0;
+            pc <= 32'h80000000;
             for(i=0; i<32; i=i+1) rf[i] <= 0;
         end else begin
             // 写寄存器 (x0 不能写)

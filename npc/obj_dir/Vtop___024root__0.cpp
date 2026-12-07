@@ -201,7 +201,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     __Vdly__top__DOT__pc_0 = vlSelfRef.top__DOT__pc;
     if (vlSelfRef.__VprimaryPorts.rst) {
         vlSelfRef.top__DOT__i = 0x00000020U;
-        __Vdly__top__DOT__pc_0 = 0U;
+        __Vdly__top__DOT__pc_0 = 0x80000000U;
         __Vdly_Set__top__DOT__rf_1 = 1U;
     } else {
         if ((0x23U == (0x0000007fU & vlSelfRef.top__DOT__inst))) {

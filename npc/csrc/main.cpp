@@ -1,163 +1,120 @@
 #include <nvboard.h>
 #include <stdio.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include "Vtop.h"
 
-// NVBoard 的外部声明
+// NVBoard 声明
 void nvboard_init(int); 
 void nvboard_update();
 void nvboard_bind_pin(void *signal, int len, ...);
 void nvboard_bind_all_pins(Vtop* top);
 
-// ==========================================================
-// 🚨 这里是 E5 新增的核心：内存模型与 DPI-C 实现
-// ==========================================================
+// ==========================================
+// DPI-C 接口定义（Verilog 调用的 C++ 函数）
+// ==========================================
 extern "C" {
-    // 64KB 内存
-    uint8_t M[0x10000] = {0};
-    
-    // 标志位：判断程序是否结束
+    #define MEM_SIZE 0x8000000 // 128MB
+    uint8_t *M = NULL;
     bool program_halted = false;
 
-    // 供 Verilog 调用的读内存函数
-    /*int pmem_read(int raddr) {
-        raddr = raddr & ~0x3u; // 强制 4 字节对齐
-        // 拼装 32 位小端序数据
-        return M[raddr] | (M[raddr+1] << 8) | (M[raddr+2] << 16) | (M[raddr+3] << 24);
+    void init_mem() {
+        M = (uint8_t *)malloc(MEM_SIZE);
+        if (M == NULL) {
+            printf("Error: Memory allocation failed!\n");
+            exit(1);
+        }
     }
 
-    // 供 Verilog 调用的写内存函数
-    void pmem_write(int waddr, int wdata, char wmask) {
-        waddr = waddr & ~0x3u; // 强制 4 字节对齐
-        // wmask 表示字节掩码，sw 传 0xF，sb 传 0x1、0x2、0x4 或 0x8
-        if (wmask & 0x1) M[waddr+0] = wdata & 0xFF;
-        if (wmask & 0x2) M[waddr+1] = (wdata >> 8) & 0xFF;
-        if (wmask & 0x4) M[waddr+2] = (wdata >> 16) & 0xFF;
-        if (wmask & 0x8) M[waddr+3] = (wdata >> 24) & 0xFF;
-    }*/
-		int pmem_read(int raddr) {
-        raddr = raddr & ~0x3u;
-        // 🛡️ 边界保护
-        if (raddr < 0 || raddr >= 0x10000) return 0;
-
-        return M[raddr] | (M[raddr+1] << 8) | (M[raddr+2] << 16) | (M[raddr+3] << 24);
+    int pmem_read(int raddr) {
+        uint32_t offset = raddr & 0x7FFFFFFF; // 0x80000000 映射到 0
+        if (offset >= MEM_SIZE - 3) return 0;
+        return M[offset] | (M[offset+1] << 8) | (M[offset+2] << 16) | (M[offset+3] << 24);
     }
 
     void pmem_write(int waddr, int wdata, char wmask) {
-        waddr = waddr & ~0x3u;
-        // 🛡️ 边界保护
-        if (waddr < 0 || waddr >= 0x10000) return;
-
-        if (wmask & 0x1) M[waddr+0] = wdata & 0xFF;
-        if (wmask & 0x2) M[waddr+1] = (wdata >> 8) & 0xFF;
-        if (wmask & 0x4) M[waddr+2] = (wdata >> 16) & 0xFF;
-        if (wmask & 0x8) M[waddr+3] = (wdata >> 24) & 0xFF;
+        uint32_t offset = waddr & 0x7FFFFFFF;
+        if (offset >= MEM_SIZE - 3) return;
+        if (wmask & 0x1) M[offset+0] = wdata & 0xFF;
+        if (wmask & 0x2) M[offset+1] = (wdata >> 8) & 0xFF;
+        if (wmask & 0x4) M[offset+2] = (wdata >> 16) & 0xFF;
+        if (wmask & 0x8) M[offset+3] = (wdata >> 24) & 0xFF;
     }
 
-
-    // 遇到 ebreak 指令时，Verilog 会调用这个函数通知 C++
     void set_halt() {
         program_halted = true;
     }
 }
 
-// ==========================================================
+// ==========================================
 // 主函数
-// ==========================================================
+// ==========================================
 int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
     Vtop* top = new Vtop;
 
-    // 1. 初始化 NVBoard
+    // 1. 初始化内存
+    init_mem();
+
+    // 2. 加载 dummy 程序
+    const char* filename = "/home/sisi/ysyx-workbench/am-kernels/tests/cpu-tests/build/dummy-minirv-npc.bin";
+    FILE *fp = fopen(filename, "rb");
+    if (fp == NULL) {
+        printf("Error: Cannot open file %s\n", filename);
+        return 1;
+    }
+    // 读入文件到 M 数组
+    size_t read_bytes = fread(M, 1, MEM_SIZE, fp);
+    fclose(fp);
+    printf("Successfully loaded %s (%zu bytes)\n", filename, read_bytes);
+
+    // 3. NVBoard 初始化
     nvboard_bind_all_pins(top);
     nvboard_init(0);
 
-    // 2. 装载测试程序到内存 M 中
-    // 机器码：
-    // 0x00: addi x1, x0, 10  -> 0x00A00093
-    // 0x04: addi x2, x1, 20  -> 0x01408113
-    // 0x08: ebreak           -> 0x00100073
-    uint32_t program[] = {
-       /* 0x00A00093, 
-        0x01408113, 
-        0x00100073*/
-				/*0x123450b7,
-        0x00001137,
-        0x002081b3,
-        0x00100073*/
-				/*0x01400513, 
-        0x010000e7, 
-        0x00c000e7, 
-        0x00c00067, 
-        0x00a50513, 
-        0x00008067*/
-				0x123450b7, // lui x1, 0x12345
-        0x67808093, // addi x1, x1, 0x678 (x1 = 0x12345678)
-        0x10102023, // sw x1, 256(x0) (存入内存 0x100)
-        0x10002103, // lw x2, 256(x0) (x2 = 0x12345678)
-        0x10004183, // lbu x3, 256(x0) (读第0字节，x3 = 0x78)
-        0x10104203, // lbu x4, 257(x0) (读第1字节，x4 = 0x56)
-        0x10204283, // lbu x5, 258(x0) (读第2字节，x5 = 0x34)
-        0x10304303, // lbu x6, 259(x0) (读第3字节，x6 = 0x12)
-        0x09000393, // addi x7, x0, 0x90 (x7 = 0x90)
-        0x107001a3, // sb x7, 259(x0)  (改写第3字节)
-        0x0ab00413, // addi x8, x0, 0xab
-        0x10800123, // sb x8, 258(x0)  (改写第2字节)
-        0x0cd00493, // addi x9, x0, 0xcd
-        0x109000a3, // sb x9, 257(x0)  (改写第1字节)
-        0x0ef00513, // addi x10, x0, 0xef
-        0x10a00023, // sb x10, 256(x0) (改写第0字节)
-        0x10002583, // lw x11, 256(x0) (重新读出 x11)
-        0x00100073  // ebreak	
-    };
-    
-    // 将机器码写入 M 数组（小端序）
-    for (int i = 0; i < sizeof(program)/ sizeof(program[0]); i++) {
-        uint32_t inst = program[i];
-        int addr = i * 4;
-        M[addr]   = inst & 0xFF;
-        M[addr+1] = (inst >> 8) & 0xFF;
-        M[addr+2] = (inst >> 16) & 0xFF;
-        M[addr+3] = (inst >> 24) & 0xFF;
-    }
-
-    // 3. 硬件复位
+    // 4. 硬件复位
     top->rst = 1;
-    for(int i=0; i<10; i++) { top->clk=0; top->eval(); top->clk=1; top->eval(); }
+    for(int i=0; i<10; i++) { 
+        top->clk=0; top->eval(); 
+        top->clk=1; top->eval(); 
+    }
     top->rst = 0;
 
-    printf("--- 开始 NPC 仿真 ---\n");
+    printf("--- Start NPC Simulation (dummy program) ---\n");
 
-    // 4. 仿真主循环
-    int cycle = 0;
-    while (!program_halted && cycle < 50) { // 防止死循环
-        nvboard_update();
-        
-        // 硬件走一拍
+    // 5. 开始仿真
+   /* int cycle = 0;
+    while (!program_halted && cycle < 5000) { 
         top->clk = 0; top->eval();
         top->clk = 1; top->eval();
         
-        // 打印当前 CPU 状态
-        printf("Cycle %d: PC = 0x%02x, inst = 0x%08x\n", cycle, top->debug_pc, top->debug_inst);
+        // 如果你想看详细日志，可以把下面这行取消注释
+        // if (cycle % 10 == 0) printf("Cycle %d: PC=0x%08x, inst=0x%08x\n", cycle, top->debug_pc, top->debug_inst);
+        
+        cycle++;
+    }*/
+    // 5. 开始仿真
+    int cycle = 0;
+    while (!program_halted && cycle < 5000) { 
+        top->clk = 0; top->eval();
+        top->clk = 1; top->eval();
+        
+        // 🚨 新增：如果 PC 跑到了 _trm_init 的死循环里，判定程序正常结束
+        if (top->debug_pc == 0x80000044 || top->debug_pc == 0x8000003c) {
+            printf("\n--- Detected infinite loop at halt (0x80000044)! ---\n");
+            printf("Program finished at cycle %d.\n", cycle);
+            break; 
+        }
         
         cycle++;
     }
-
-    if (program_halted) { 
-       /* printf("--- 检测 到 ebreak，程序正常结束 ---\n");
-        printf("x1 = %d (期望 10)\n", top->debug_r1);
-        printf("x2 = %d (期望 30)\n", top->debug_r2);*/
-				printf("--- 检测到 ebreak，程序正常结束 ---\n");
-        /*printf("x1 = 0x%08x (期望 0x12345000)\n", top->debug_r1);
-        printf("x2 = 0x%08x (期望 0x00001000)\n", top->debug_r2);
-        printf("x3 = 0x%08x  (期望 0x12346000)\n", top->debug_r3); */
+    // 6. 结束处理
+    if (program_halted) {
+        printf("--- ebreak detected! Program finished at cycle %d ---\n", cycle);
     } else {
-        printf("--- 仿真超时或异常退出 ---\n");
+        printf("--- Simulation timeout at cycle %d ---\n", cycle);
+        printf("Last PC: 0x%08x, Last inst: 0x%08x\n", top->debug_pc, top->debug_inst);
     }
-	  printf("--- 仿真结束 ---\n");
-    // 把 x1 和 x10 的打印放在 if-else 外面
-    //printf("x1  (ra) = %d (期望 12)\n", top->debug_r1);
-    printf("x11 (a0) = 0x%08x (期望 0x90abcdef)\n", top->debug_r11);
 
     top->final();
     delete top;
