@@ -23,6 +23,8 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
             VL_OUT(debug_r1,31,0);
             VL_OUT(debug_r2,31,0);
             VL_OUT(debug_r3,31,0);
+            VL_OUT(debug_r4,31,0);
+            VL_OUT(debug_r8,31,0);
             VL_OUT(debug_r10,31,0);
             VL_OUT(debug_r11,31,0);
             VL_OUT16(led,15,0);
@@ -30,6 +32,11 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     };
 
     // TRIVIALLY CONSTRUCTIBLE STATE
+    ::CData/*0:0*/ __Vdfg_Regularize_71;
+    ::CData/*0:0*/ __Vdfg_Regularize_72;
+    ::CData/*0:0*/ __Vdfg_Regularize_73;
+    ::CData/*0:0*/ __Vdfg_Regularize_74;
+    ::CData/*0:0*/ __Vdfg_Regularize_76;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__rst__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__1;
@@ -37,13 +44,15 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop___024root final {
     ::IData/*31:0*/ top__DOT____VlemCall_0__pmem_read;
     ::IData/*31:0*/ top__DOT__pc;
     ::IData/*31:0*/ top__DOT__inst;
+    ::IData/*31:0*/ top__DOT__imm_i;
+    ::IData/*31:0*/ top__DOT__wdata;
     ::IData/*31:0*/ top__DOT__i;
     ::IData/*31:0*/ top__DOT__rdata1;
     ::IData/*31:0*/ top__DOT__rdata2;
     ::IData/*31:0*/ top__DOT__alu_out;
     ::IData/*31:0*/ top__DOT__mem_rdata;
-    ::IData/*31:0*/ top__DOT__wdata;
     ::IData/*31:0*/ __Vfunc_top__DOT__pmem_read__Vfuncout_0;
+    ::IData/*31:0*/ __Vdfg_Regularize_75;
     ::VlUnpacked<::IData/*31:0*/, 32> top__DOT__rf;
     ::VlUnpacked<::QData/*63:0*/, 1> __VstlTriggered;
     ::VlUnpacked<::QData/*63:0*/, 2> __VicoTriggered;

@@ -1,3 +1,4 @@
+#include <string.h> 
 #include <nvboard.h>
 #include <stdio.h>
 #include <stdint.h>
@@ -24,6 +25,7 @@ extern "C" {
             printf("Error: Memory allocation failed!\n");
             exit(1);
         }
+        memset(M, 0, MEM_SIZE); 
     }
 
     int pmem_read(int raddr) {
@@ -53,20 +55,28 @@ int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
     Vtop* top = new Vtop;
 
-    // 1. 初始化内存
     init_mem();
 
-    // 2. 加载 dummy 程序
-    const char* filename = "/home/sisi/ysyx-workbench/am-kernels/tests/cpu-tests/build/dummy-minirv-npc.bin";
+    const char* filename = "default.bin"; 
+    if (argc > 1) {
+        filename = argv[1];
+    }
+    printf("DEBUG: Trying to open file: %s\n", filename);
     FILE *fp = fopen(filename, "rb");
     if (fp == NULL) {
         printf("Error: Cannot open file %s\n", filename);
         return 1;
     }
-    // 读入文件到 M 数组
-    size_t read_bytes = fread(M, 1, MEM_SIZE, fp);
+// 读入文件到 M 数组
+    fseek(fp, 0, SEEK_END);
+    long size = ftell(fp);
+    fseek(fp, 0, SEEK_SET);
+    fread(M, 1, size, fp); // 只读取实际的文件大小
+    printf("Successfully loaded %s (%ld bytes)\n", filename, size);
     fclose(fp);
-    printf("Successfully loaded %s (%zu bytes)\n", filename, read_bytes);
+    //size_t read_bytes = fread(M, 1, MEM_SIZE, fp);
+    //fclose(fp);
+    //printf("Successfully loaded %s (%zu bytes)\n", filename, read_bytes);
 
     // 3. NVBoard 初始化
     nvboard_bind_all_pins(top);
@@ -95,28 +105,45 @@ int main(int argc, char** argv) {
     }*/
     // 5. 开始仿真
     int cycle = 0;
-    while (!program_halted && cycle < 5000) { 
+    while (!program_halted && cycle < 50000) { 
         top->clk = 0; top->eval();
         top->clk = 1; top->eval();
         
         // 🚨 新增：如果 PC 跑到了 _trm_init 的死循环里，判定程序正常结束
-        if (top->debug_pc == 0x80000044 || top->debug_pc == 0x8000003c) {
-            printf("\n--- Detected infinite loop at halt (0x80000044)! ---\n");
-            printf("Program finished at cycle %d.\n", cycle);
-            break; 
-        }
-        
-        cycle++;
+        //if (top->debug_pc == 0x80000044 || top->debug_pc == 0x8000003c) {
+            //printf("\n--- Detected infinite loop at halt (0x80000044)! ---\n");
+            //printf("Program finished at cycle %d.\n", cycle);
+            //break; 
+        //}
+				printf("Cycle %d: PC=0x%08x, inst=0x%08x, sp=%d, tp=%d, gp=%d\n", 
+        cycle, top->debug_pc, top->debug_inst, 
+        top->debug_r2, top->debug_r4, top->debug_r3);
+				cycle++;
     }
     // 6. 结束处理
-    if (program_halted) {
+    /*if (program_halted) {
         printf("--- ebreak detected! Program finished at cycle %d ---\n", cycle);
     } else {
         printf("--- Simulation timeout at cycle %d ---\n", cycle);
         printf("Last PC: 0x%08x, Last inst: 0x%08x\n", top->debug_pc, top->debug_inst);
+    }*/
+
+    int exit_code = 1; // 默认认为失败
+    if (program_halted) {
+        if (top->debug_r10 == 0) {
+            printf("HIT GOOD TRAP\n");
+            exit_code = 0; // 成功
+        } else {
+            printf("HIT BAD TRAP (a0 = %d)\n", top->debug_r10);
+            exit_code = 1; // 失败
+        }
+    } else {
+        printf("Simulation timeout at cycle %d\n", cycle);
+        printf("Last PC: 0x%08x, Last inst: 0x%08x\n", top->debug_pc, top->debug_inst);
+        exit_code = 1; // 超时也是失败
     }
 
     top->final();
     delete top;
-    return 0;
+    return exit_code; // 🚨 极其重要！Makefile 就是靠这个判断 PASS/FAIL 的
 }

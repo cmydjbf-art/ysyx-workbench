@@ -1,3 +1,6 @@
+IMG ?=
+
+
 TOPNAME = top
 NXDC_FILES = constr/top.nxdc
 BUILD_DIR = build
@@ -19,7 +22,7 @@ VFLAGS += --trace-fst
 sim: $(BUILD_DIR)/auto_bind.cpp
 	$(call git_commit, "sim RTL")
 	verilator $(VFLAGS) $(VSRCS) $(CSRCS) -o V$(TOPNAME)
-	./$(OBJ_DIR)/V$(TOPNAME)
+	./$(OBJ_DIR)/V$(TOPNAME) $(IMG)
 
 $(BUILD_DIR)/auto_bind.cpp: $(NXDC_FILES)
 	@mkdir -p $(BUILD_DIR)

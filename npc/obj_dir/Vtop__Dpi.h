@@ -16,11 +16,11 @@ extern "C" {
 
 
     // DPI IMPORTS
-    // DPI import at vsrc/top.v:17:33
+    // DPI import at vsrc/top.v:19:33
     extern int pmem_read(int raddr);
-    // DPI import at vsrc/top.v:18:34
+    // DPI import at vsrc/top.v:20:34
     extern void pmem_write(int waddr, int wdata, char wmask);
-    // DPI import at vsrc/top.v:19:34
+    // DPI import at vsrc/top.v:21:34
     extern void set_halt();
 
 #ifdef __cplusplus

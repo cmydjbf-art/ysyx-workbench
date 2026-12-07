@@ -21,6 +21,8 @@ Vtop::Vtop(VerilatedContext* _vcontextp__, const char* _vcname__, bool _vcisRoot
     , debug_r1{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r1}
     , debug_r2{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r2}
     , debug_r3{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r3}
+    , debug_r4{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r4}
+    , debug_r8{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r8}
     , debug_r10{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r10}
     , debug_r11{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r11}
     , led{vlSymsp->vlInst.TOP.__VprimaryPorts.led}
@@ -231,6 +233,6 @@ VL_ATTR_COLD void Vtop::traceBaseModel(VerilatedTraceBaseC* tfp, int levels, int
             " use --trace-fst with VerilatedFst object, and --trace-vcd with VerilatedVcd object");
     }
     stfp->spTrace()->addModel(this);
-    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->vlInst.TOP), name(), false, 60);
+    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->vlInst.TOP), name(), false, 88);
     Vtop___024root__trace_register(&(vlSymsp->vlInst.TOP), stfp->spTrace());
 }
