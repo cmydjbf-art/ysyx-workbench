@@ -35,6 +35,11 @@ extern "C" {
     }
 
     void pmem_write(int waddr, int wdata, char wmask) {
+				if ((uint32_t)waddr == 0x10000000u) {
+						fputc(wdata & 0xFF, stderr);
+						fflush(stderr);
+						return;
+	 			}
         uint32_t offset = waddr & 0x7FFFFFFF;
         if (offset >= MEM_SIZE - 3) return;
         if (wmask & 0x1) M[offset+0] = wdata & 0xFF;
@@ -105,7 +110,7 @@ int main(int argc, char** argv) {
     }*/
     // 5. 开始仿真
     int cycle = 0;
-    while (!program_halted && cycle < 50000) { 
+    while (!program_halted && cycle < 10000000) { 
         top->clk = 0; top->eval();
         top->clk = 1; top->eval();
         
@@ -115,9 +120,9 @@ int main(int argc, char** argv) {
             //printf("Program finished at cycle %d.\n", cycle);
             //break; 
         //}
-				printf("Cycle %d: PC=0x%08x, inst=0x%08x, sp=%d, tp=%d, gp=%d\n", 
-        cycle, top->debug_pc, top->debug_inst, 
-        top->debug_r2, top->debug_r4, top->debug_r3);
+				//printf("Cycle %d: PC=0x%08x, inst=0x%08x, sp=%d, tp=%d, gp=%d\n", 
+        //cycle, top->debug_pc, top->debug_inst, 
+        //top->debug_r2, top->debug_r4, top->debug_r3);
 				cycle++;
     }
     // 6. 结束处理
