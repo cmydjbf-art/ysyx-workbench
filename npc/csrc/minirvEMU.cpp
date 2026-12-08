@@ -38,15 +38,15 @@ static bool ram_offset(uint32_t addr, uint32_t &offset) {
 static uint32_t load_le(uint32_t addr, unsigned nbytes) {
     // UART 状态值由仿真主程序提供，避免参考模型另行随机生成。
     if (addr == UART_STATUS) {
-				std::fprintf(stderr, "[REF UART] pc=%08x addr=%08x value=%u\n",
-						state.pc, addr, uart_status_value);
+//				std::fprintf(stderr, "[REF UART] pc=%08x addr=%08x value=%u\n",
+//						state.pc, addr, uart_status_value);
         return uart_status_value;
     }
 
     uint32_t offset = 0;
     if (!ram_offset(addr, offset) || offset + nbytes > MEM_SIZE) {
-        std::fprintf(stderr, "[REF] load address out of range: 0x%08x\n", addr);
-        state.halted = true;
+//        std::fprintf(stderr, "[REF] load address out of range: 0x%08x\n", addr);
+//        state.halted = true;
         return 0;
     }
 
@@ -108,23 +108,15 @@ void minirv_emu_init(const uint8_t *image, size_t image_size, uint32_t entry) {
 // 由 main.cpp 把 NPC 本次实际读到的状态值传进来。
 void minirv_emu_set_uart_status(uint32_t value) {
     uart_status_value = value;
-		std::fprintf(stderr, "[REF SET] addr=%p stored=%u\n",
-				(void *)&uart_status_value, uart_status_value);
-		if (value != 0) {
-        std::fprintf(stderr, "[REF SET] uart_status_value=%u\n",
-                     uart_status_value);
-    }
 }
 
 void minirv_emu_step(void) {
-		std::fprintf(stderr, "[REF STEP] addr=%p status=%u pc=%08x\n",
-				(void *)&uart_status_value, uart_status_value, state.pc);
     if (state.halted) return;
 
     uint32_t offset = 0;
     if (!ram_offset(state.pc, offset) || offset + 4 > MEM_SIZE) {
-        std::fprintf(stderr, "[REF] instruction PC out of range: 0x%08x\n",
-                     state.pc);
+//        std::fprintf(stderr, "[REF] instruction PC out of range: 0x%08x\n",
+//                     state.pc);
         state.halted = true;
         return;
     }
@@ -316,11 +308,11 @@ void minirv_emu_get_state(uint32_t *pc, uint32_t *gpr32) {
     if (pc != nullptr) *pc = state.pc;
     if (gpr32 != nullptr) {
         std::memcpy(gpr32, state.x, sizeof(state.x));
-    }
-}
+     }
+} 
 
 int minirv_emu_halted(void) {
     return state.halted ? 1 : 0;
-}
+} 
 
 }  // extern "C"

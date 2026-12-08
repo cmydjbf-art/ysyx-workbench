@@ -12,8 +12,14 @@ Area heap = RANGE(&_heap_start, PMEM_END);
 static const char mainargs[MAINARGS_MAX_LEN] = TOSTRING(MAINARGS_PLACEHOLDER); // defined in CFLAGS
 
 void putch(char c) {
-  volatile char *p = (volatile char *)0x10000000ul;
-  *p = c;
+  volatile uint32_t *status = (volatile uint32_t *)0x10000004ul;
+  volatile char *data = (volatile char *)0x10000000ul;
+
+  while ((*status & 1) == 0) {
+    // UART 未就绪，继续轮询
+  }
+
+  *data = c;
 }
 
 /*void halt(int code) {

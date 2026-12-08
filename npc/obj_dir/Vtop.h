@@ -44,6 +44,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop VL_NOT_FINAL : public VerilatedModel {
     VL_OUT(&debug_r8,31,0);
     VL_OUT(&debug_r10,31,0);
     VL_OUT(&debug_r11,31,0);
+    VL_OUTW(&debug_regs,1023,0,32);
     VL_OUT16(&led,15,0);
 
     // CELLS

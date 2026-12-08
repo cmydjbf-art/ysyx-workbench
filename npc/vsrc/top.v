@@ -10,6 +10,7 @@ module top(
 		output [31:0] debug_r8,
 		output [31:0] debug_r10,
 		output [31:0] debug_r11,
+		output [1023:0] debug_regs,
     output [15:0] led
 );
 
@@ -134,7 +135,12 @@ module top(
     initial begin
         for(i=0; i<32; i=i+1) rf[i] = 0;
     end
-
+		genvar g;
+		generate
+				for (g = 0; g < 32; g = g + 1) begin : GEN_DEBUG_REGS
+						assign debug_regs[g*32 +: 32] = rf[g];
+				end
+		endgenerate
     // 读寄存器 (x0 恒为 0)
     wire [31:0] rdata1 = (rs1 == 0) ? 0 : rf[rs1];
     wire [31:0] rdata2 = (rs2 == 0) ? 0 : rf[rs2];

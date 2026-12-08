@@ -230,7 +230,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
               | ((0x33U == (0x0000007fU & vlSelfRef.top__DOT__inst)) 
                  | ((0x37U == (0x0000007fU & vlSelfRef.top__DOT__inst)) 
                     | ((3U == (0x0000007fU & vlSelfRef.top__DOT__inst)) 
-                       | (::IData)(vlSelfRef.__Vdfg_Regularize_76))))) 
+                       | (::IData)(vlSelfRef.__Vdfg_Regularize_109))))) 
              & (0U != (0x0000001fU & (vlSelfRef.top__DOT__inst 
                                       >> 7U))))) {
             __Vdly_Val__top__DOT__rf_2 = vlSelfRef.top__DOT__wdata;
@@ -287,7 +287,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                   & vlSelfRef.top__DOT__inst)) 
                                                                 & (vlSelfRef.top__DOT__rdata1 
                                                                    != vlSelfRef.top__DOT__rdata2))) 
-                                                     | (((::IData)(vlSelfRef.__Vdfg_Regularize_73) 
+                                                     | (((::IData)(vlSelfRef.__Vdfg_Regularize_106) 
                                                          & (0x00004063U 
                                                             == 
                                                             (0x0000707fU 
@@ -305,7 +305,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                            & vlSelfRef.top__DOT__inst)) 
                                                                          & (vlSelfRef.top__DOT__rdata1 
                                                                             >= vlSelfRef.top__DOT__rdata2))) 
-                                                              | ((::IData)(vlSelfRef.__Vdfg_Regularize_74) 
+                                                              | ((::IData)(vlSelfRef.__Vdfg_Regularize_107) 
                                                                  & (0x00006063U 
                                                                     == 
                                                                     (0x0000707fU 
@@ -379,24 +379,127 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
     Vtop___024root____Vdpiimwrap_top__DOT__pmem_read_TOP(vlSelfRef.top__DOT__pc, vlSelfRef.__Vfunc_top__DOT__pmem_read__Vfuncout_0);
     vlSelfRef.top__DOT__inst = vlSelfRef.__Vfunc_top__DOT__pmem_read__Vfuncout_0;
     vlSelfRef.__VprimaryPorts.led = (0x0000ffffU & vlSelfRef.__VprimaryPorts.debug_r1);
+    vlSelfRef.__VprimaryPorts.debug_regs[0U] = vlSelfRef.top__DOT__rf[0U];
+    vlSelfRef.__VprimaryPorts.debug_regs[1U] = vlSelfRef.__VprimaryPorts.debug_r1;
+    vlSelfRef.__VprimaryPorts.debug_regs[2U] = (::IData)(
+                                                         (((::QData)((::IData)(vlSelfRef.__VprimaryPorts.debug_r3)) 
+                                                           << 0x00000020U) 
+                                                          | (::QData)((::IData)(vlSelfRef.__VprimaryPorts.debug_r2))));
+    vlSelfRef.__VprimaryPorts.debug_regs[3U] = (::IData)(
+                                                         ((((::QData)((::IData)(vlSelfRef.__VprimaryPorts.debug_r3)) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.__VprimaryPorts.debug_r2))) 
+                                                          >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[4U] = vlSelfRef.__VprimaryPorts.debug_r4;
+    vlSelfRef.__VprimaryPorts.debug_regs[5U] = (::IData)(
+                                                         (((::QData)((::IData)(vlSelfRef.top__DOT__rf[6U])) 
+                                                           << 0x00000020U) 
+                                                          | (::QData)((::IData)(vlSelfRef.top__DOT__rf[5U]))));
+    vlSelfRef.__VprimaryPorts.debug_regs[6U] = (::IData)(
+                                                         ((((::QData)((::IData)(vlSelfRef.top__DOT__rf[6U])) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.top__DOT__rf[5U]))) 
+                                                          >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[7U] = vlSelfRef.top__DOT__rf[7U];
+    vlSelfRef.__VprimaryPorts.debug_regs[8U] = (::IData)(
+                                                         (((::QData)((::IData)(vlSelfRef.top__DOT__rf[9U])) 
+                                                           << 0x00000020U) 
+                                                          | (::QData)((::IData)(vlSelfRef.__VprimaryPorts.debug_r8))));
+    vlSelfRef.__VprimaryPorts.debug_regs[9U] = (::IData)(
+                                                         ((((::QData)((::IData)(vlSelfRef.top__DOT__rf[9U])) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.__VprimaryPorts.debug_r8))) 
+                                                          >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[10U] = vlSelfRef.__VprimaryPorts.debug_r10;
+    vlSelfRef.__VprimaryPorts.debug_regs[11U] = (::IData)(
+                                                          (((::QData)((::IData)(vlSelfRef.top__DOT__rf[12U])) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.__VprimaryPorts.debug_r11))));
+    vlSelfRef.__VprimaryPorts.debug_regs[12U] = (::IData)(
+                                                          ((((::QData)((::IData)(vlSelfRef.top__DOT__rf[12U])) 
+                                                             << 0x00000020U) 
+                                                            | (::QData)((::IData)(vlSelfRef.__VprimaryPorts.debug_r11))) 
+                                                           >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[13U] = vlSelfRef.top__DOT__rf[13U];
+    vlSelfRef.__VprimaryPorts.debug_regs[14U] = (::IData)(
+                                                          (((::QData)((::IData)(vlSelfRef.top__DOT__rf[15U])) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.top__DOT__rf[14U]))));
+    vlSelfRef.__VprimaryPorts.debug_regs[15U] = (::IData)(
+                                                          ((((::QData)((::IData)(vlSelfRef.top__DOT__rf[15U])) 
+                                                             << 0x00000020U) 
+                                                            | (::QData)((::IData)(vlSelfRef.top__DOT__rf[14U]))) 
+                                                           >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[16U] = vlSelfRef.top__DOT__rf[16U];
+    vlSelfRef.__VprimaryPorts.debug_regs[17U] = (::IData)(
+                                                          (((::QData)((::IData)(vlSelfRef.top__DOT__rf[18U])) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.top__DOT__rf[17U]))));
+    vlSelfRef.__VprimaryPorts.debug_regs[18U] = (::IData)(
+                                                          ((((::QData)((::IData)(vlSelfRef.top__DOT__rf[18U])) 
+                                                             << 0x00000020U) 
+                                                            | (::QData)((::IData)(vlSelfRef.top__DOT__rf[17U]))) 
+                                                           >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[19U] = vlSelfRef.top__DOT__rf[19U];
+    vlSelfRef.__VprimaryPorts.debug_regs[20U] = (::IData)(
+                                                          (((::QData)((::IData)(vlSelfRef.top__DOT__rf[21U])) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.top__DOT__rf[20U]))));
+    vlSelfRef.__VprimaryPorts.debug_regs[21U] = (::IData)(
+                                                          ((((::QData)((::IData)(vlSelfRef.top__DOT__rf[21U])) 
+                                                             << 0x00000020U) 
+                                                            | (::QData)((::IData)(vlSelfRef.top__DOT__rf[20U]))) 
+                                                           >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[22U] = vlSelfRef.top__DOT__rf[22U];
+    vlSelfRef.__VprimaryPorts.debug_regs[23U] = (::IData)(
+                                                          (((::QData)((::IData)(vlSelfRef.top__DOT__rf[24U])) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.top__DOT__rf[23U]))));
+    vlSelfRef.__VprimaryPorts.debug_regs[24U] = (::IData)(
+                                                          ((((::QData)((::IData)(vlSelfRef.top__DOT__rf[24U])) 
+                                                             << 0x00000020U) 
+                                                            | (::QData)((::IData)(vlSelfRef.top__DOT__rf[23U]))) 
+                                                           >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[25U] = vlSelfRef.top__DOT__rf[25U];
+    vlSelfRef.__VprimaryPorts.debug_regs[26U] = (::IData)(
+                                                          (((::QData)((::IData)(vlSelfRef.top__DOT__rf[27U])) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.top__DOT__rf[26U]))));
+    vlSelfRef.__VprimaryPorts.debug_regs[27U] = (::IData)(
+                                                          ((((::QData)((::IData)(vlSelfRef.top__DOT__rf[27U])) 
+                                                             << 0x00000020U) 
+                                                            | (::QData)((::IData)(vlSelfRef.top__DOT__rf[26U]))) 
+                                                           >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[28U] = vlSelfRef.top__DOT__rf[28U];
+    vlSelfRef.__VprimaryPorts.debug_regs[29U] = (::IData)(
+                                                          (((::QData)((::IData)(vlSelfRef.top__DOT__rf[30U])) 
+                                                            << 0x00000020U) 
+                                                           | (::QData)((::IData)(vlSelfRef.top__DOT__rf[29U]))));
+    vlSelfRef.__VprimaryPorts.debug_regs[30U] = (::IData)(
+                                                          ((((::QData)((::IData)(vlSelfRef.top__DOT__rf[30U])) 
+                                                             << 0x00000020U) 
+                                                            | (::QData)((::IData)(vlSelfRef.top__DOT__rf[29U]))) 
+                                                           >> 0x00000020U));
+    vlSelfRef.__VprimaryPorts.debug_regs[31U] = vlSelfRef.top__DOT__rf[31U];
     vlSelfRef.__VprimaryPorts.debug_inst = vlSelfRef.top__DOT__inst;
-    vlSelfRef.__Vdfg_Regularize_76 = ((0x67U == (0x0000007fU 
-                                                 & vlSelfRef.top__DOT__inst)) 
-                                      | (0x6fU == (0x0000007fU 
-                                                   & vlSelfRef.top__DOT__inst)));
+    vlSelfRef.__Vdfg_Regularize_109 = ((0x67U == (0x0000007fU 
+                                                  & vlSelfRef.top__DOT__inst)) 
+                                       | (0x6fU == 
+                                          (0x0000007fU 
+                                           & vlSelfRef.top__DOT__inst)));
     vlSelfRef.top__DOT__imm_i = (((- (::IData)((vlSelfRef.top__DOT__inst 
                                                 >> 0x0000001fU))) 
                                   << 0x0000000cU) | 
                                  (vlSelfRef.top__DOT__inst 
                                   >> 0x00000014U));
-    vlSelfRef.__Vdfg_Regularize_71 = (::IData)((0x00000033U 
-                                                == 
-                                                (0x0000707fU 
-                                                 & vlSelfRef.top__DOT__inst)));
-    vlSelfRef.__Vdfg_Regularize_72 = (::IData)((0x00005033U 
-                                                == 
-                                                (0x0000707fU 
-                                                 & vlSelfRef.top__DOT__inst)));
+    vlSelfRef.__Vdfg_Regularize_104 = (::IData)((0x00000033U 
+                                                 == 
+                                                 (0x0000707fU 
+                                                  & vlSelfRef.top__DOT__inst)));
+    vlSelfRef.__Vdfg_Regularize_105 = (::IData)((0x00005033U 
+                                                 == 
+                                                 (0x0000707fU 
+                                                  & vlSelfRef.top__DOT__inst)));
     vlSelfRef.top__DOT__rdata1 = ((0U == (0x0000001fU 
                                           & (vlSelfRef.top__DOT__inst 
                                              >> 0x0000000fU)))
@@ -409,25 +512,25 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                    ? 0U : vlSelfRef.top__DOT__rf
                                   [(0x0000001fU & (vlSelfRef.top__DOT__inst 
                                                    >> 0x00000014U))]);
-    vlSelfRef.__Vdfg_Regularize_73 = VL_LTS_III(32, vlSelfRef.top__DOT__rdata1, vlSelfRef.top__DOT__rdata2);
-    vlSelfRef.__Vdfg_Regularize_74 = (vlSelfRef.top__DOT__rdata1 
-                                      < vlSelfRef.top__DOT__rdata2);
-    vlSelfRef.__Vdfg_Regularize_75 = (vlSelfRef.top__DOT__rdata1 
-                                      >> (0x0000001fU 
-                                          & vlSelfRef.top__DOT__rdata2));
+    vlSelfRef.__Vdfg_Regularize_106 = VL_LTS_III(32, vlSelfRef.top__DOT__rdata1, vlSelfRef.top__DOT__rdata2);
+    vlSelfRef.__Vdfg_Regularize_107 = (vlSelfRef.top__DOT__rdata1 
+                                       < vlSelfRef.top__DOT__rdata2);
+    vlSelfRef.__Vdfg_Regularize_108 = (vlSelfRef.top__DOT__rdata1 
+                                       >> (0x0000001fU 
+                                           & vlSelfRef.top__DOT__rdata2));
     vlSelfRef.top__DOT__alu_out = ((0x37U == (0x0000007fU 
                                               & vlSelfRef.top__DOT__inst))
                                     ? (0xfffff000U 
                                        & vlSelfRef.top__DOT__inst)
                                     : (((0U == (vlSelfRef.top__DOT__inst 
                                                 >> 0x00000019U)) 
-                                        & (::IData)(vlSelfRef.__Vdfg_Regularize_71))
+                                        & (::IData)(vlSelfRef.__Vdfg_Regularize_104))
                                         ? (vlSelfRef.top__DOT__rdata1 
                                            + vlSelfRef.top__DOT__rdata2)
                                         : (((0x20U 
                                              == (vlSelfRef.top__DOT__inst 
                                                  >> 0x00000019U)) 
-                                            & (::IData)(vlSelfRef.__Vdfg_Regularize_71))
+                                            & (::IData)(vlSelfRef.__Vdfg_Regularize_104))
                                             ? (vlSelfRef.top__DOT__rdata1 
                                                - vlSelfRef.top__DOT__rdata2)
                                             : ((::IData)(
@@ -446,7 +549,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                & vlSelfRef.top__DOT__inst)))
                                                     ? 
                                                    (1U 
-                                                    & (- (::IData)((::IData)(vlSelfRef.__Vdfg_Regularize_73))))
+                                                    & (- (::IData)((::IData)(vlSelfRef.__Vdfg_Regularize_106))))
                                                     : 
                                                    ((::IData)(
                                                               (0x00003033U 
@@ -455,7 +558,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                                 & vlSelfRef.top__DOT__inst)))
                                                      ? 
                                                     (1U 
-                                                     & (- (::IData)((::IData)(vlSelfRef.__Vdfg_Regularize_74))))
+                                                     & (- (::IData)((::IData)(vlSelfRef.__Vdfg_Regularize_107))))
                                                      : 
                                                     ((::IData)(
                                                                (0x00004033U 
@@ -470,15 +573,15 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
                                                         == 
                                                         (vlSelfRef.top__DOT__inst 
                                                          >> 0x00000019U)) 
-                                                       & (::IData)(vlSelfRef.__Vdfg_Regularize_72))
-                                                       ? vlSelfRef.__Vdfg_Regularize_75
+                                                       & (::IData)(vlSelfRef.__Vdfg_Regularize_105))
+                                                       ? vlSelfRef.__Vdfg_Regularize_108
                                                        : 
                                                       (((0x20U 
                                                          == 
                                                          (vlSelfRef.top__DOT__inst 
                                                           >> 0x00000019U)) 
-                                                        & (::IData)(vlSelfRef.__Vdfg_Regularize_72))
-                                                        ? vlSelfRef.__Vdfg_Regularize_75
+                                                        & (::IData)(vlSelfRef.__Vdfg_Regularize_105))
+                                                        ? vlSelfRef.__Vdfg_Regularize_108
                                                         : 
                                                        ((::IData)(
                                                                   (0x00006033U 
@@ -584,7 +687,7 @@ void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) {
         vlSelfRef.top__DOT____VlemCond_1 = 0U;
     }
     vlSelfRef.top__DOT__mem_rdata = vlSelfRef.top__DOT____VlemCond_1;
-    vlSelfRef.top__DOT__wdata = ((::IData)(vlSelfRef.__Vdfg_Regularize_76)
+    vlSelfRef.top__DOT__wdata = ((::IData)(vlSelfRef.__Vdfg_Regularize_109)
                                   ? ((::IData)(4U) 
                                      + vlSelfRef.top__DOT__pc)
                                   : ((::IData)((0x00002003U 

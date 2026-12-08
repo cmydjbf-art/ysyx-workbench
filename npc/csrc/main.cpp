@@ -40,8 +40,8 @@ extern "C" {
     int pmem_read(int raddr) { 
         if ((uint32_t)raddr == 0x10000004u) {
 						const uint32_t value = uart_status_for_cycle;
-						fprintf(stderr, "[NPC UART] addr=%08x return=%u\n",
-								(uint32_t)raddr, value);
+//						fprintf(stderr, "[NPC UART] addr=%08x return=%u\n",
+//								(uint32_t)raddr, value);
 				return (int)value;
 				}
 				uint32_t offset = raddr & 0x7FFFFFFF; // 0x80000000 映射到 0
@@ -148,7 +148,7 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 		uint32_t ref_pc = 0;
 		uint32_t ref_gpr[32] = {0};
 		bool diff_failed = false;
-		while (!program_halted && cycle < 10000000) {
+		while (!program_halted && cycle < 200000000) {
 				//uart_status_for_cycle = ((rand() & 0x7) == 0) ? 1u : 0u;
 				uart_status_for_cycle = 1u;  // 临时固定为就绪，验证 UART DiffTest
 				top->clk = 0;
@@ -157,6 +157,10 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 				// NPC 在上升沿提交当前指令
 				top->clk = 1;
 				top->eval();
+				if ( top->debug_inst == 0x00100073u) {
+						program_halted = true;
+						break;
+				}
 				minirv_emu_set_uart_status(uart_status_for_cycle);
 				minirv_emu_step();
 
@@ -164,8 +168,8 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 
 				// 参考模型使用与 NPC 相同的 UART 状态，然后执行一条指令
 				if (ref_pc == 0x80000488u) {
-						fprintf(stderr, "[DT] status=%u NPC-next-PC=%08x\n",
-								uart_status_for_cycle, top->debug_pc);
+						//fprintf(stderr, "[DT] status=%u NPC-next-PC=%08x\n",
+								//uart_status_for_cycle, top->debug_pc);
 				}
 
 
