@@ -1,3 +1,4 @@
+#include <sys/time.h>
 #include <string.h> 
 #include <nvboard.h>
 #include <stdio.h>
@@ -20,43 +21,75 @@ extern "C" {
                          size_t image_size,
                          uint32_t entry);
     void minirv_emu_set_uart_status(uint32_t value);
+		void minirv_emu_set_timer(uint64_t value);
     void minirv_emu_step(void);
     void minirv_emu_get_state(uint32_t *pc, uint32_t *gpr32);
     int minirv_emu_halted(void);
 		uint32_t uart_status_for_cycle = 1;
+    bool     device_read_this_cycle = false;
+    uint32_t device_read_value = 0;
+		uint64_t timer_sample = 0;
+    bool     timer_sampled = false;
+    uint64_t sim_start_us = 0;
+		void minirv_emu_set_timer(uint64_t value);
     #define MEM_SIZE 0x8000000 // 128MB
     uint8_t *M = NULL;
     bool program_halted = false;
+    void minirv_emu_patch_reg(uint32_t rd, uint32_t value);
+    bool     timer_prev_valid = false;
+
+
+
+
+    uint64_t get_time() {
+        struct timeval tv;
+        gettimeofday(&tv, NULL);
+        uint64_t now = (uint64_t)tv.tv_sec * 1000000ull + (uint64_t)tv.tv_usec;
+        if (sim_start_us == 0) sim_start_us = now;
+        return now - sim_start_us;
+    }
 
     void init_mem() { 
         M = (uint8_t *)malloc(MEM_SIZE);
         if (M == NULL)  {
             printf("Error: Memory allocation failed!\n");
             exit(1);
-        }
+         }
         memset(M, 0, MEM_SIZE); 
-    }
+    } 
 		bool uart_status_sampled = false;   // 本拍是否已经采样过
-    int pmem_read(int raddr) { 
-        if ((uint32_t)raddr == 0x10000004u) {
+    int   pmem_read(int raddr) { 
+        if  ((uint32_t)raddr == 0x10000004u) {
 						if (!uart_status_sampled) {
                 uart_status_for_cycle = ((rand() & 0x7) == 0) ? 1u : 0u;  // 12.5% 就绪
                 uart_status_sampled = true;
             }
+            device_read_this_cycle = true;
+            device_read_value = uart_status_for_cycle;
 						return (int)uart_status_for_cycle;
 				}
-
+        // 0x20000000: 时钟低 32 位；0x20000004: 时钟高 32 位
+        if ((uint32_t)raddr == 0x20000000u || (uint32_t)raddr == 0x20000004u) {
+            if (!timer_sampled) {          // 同一拍只采样一次
+                timer_sample = get_time();
+                timer_sampled = true;
+            }
+            device_read_this_cycle = true;
+            return ((uint32_t)raddr == 0x20000000u)
+                 ? (int)(uint32_t)(timer_sample & 0xffffffffu)
+                 : (int)(uint32_t)(timer_sample >> 32);
+        }
 				uint32_t offset = (uint32_t)raddr & 0x7fffffffu;
         if (offset >= MEM_SIZE - 3) return 0;
         return M[offset] | (M[offset+1] << 8) | (M[offset+2] << 16) | (M[offset+3] << 24);
     }
 
-    void pmem_write(int waddr, int wdata, char wmask) {
+    void  pmem_write(int waddr, int wdata, char wmask) {
 				if ((uint32_t)waddr == 0x10000000u) {
 						fputc(wdata & 0xFF, stderr);
 						fflush(stderr);
 						return;
-	 			}
+	 			} 
         uint32_t offset = waddr & 0x7FFFFFFF;
         if (offset >= MEM_SIZE - 3) return;
         if (wmask & 0x1) M[offset+0] = wdata & 0xFF;
@@ -97,7 +130,7 @@ if (fseek(fp, 0, SEEK_END) != 0) {
 }
 
 long size = ftell(fp);
-if (size < 0 || (unsigned long)size > MEM_SIZE) {
+if (size < 0 || (unsigned long)size  > MEM_SIZE) {
     fprintf(stderr, "Error: invalid image size: %ld\n", size);
     fclose(fp);
     return 1;
@@ -152,7 +185,14 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 		bool diff_failed = false;
 		while (!program_halted && cycle < 200000000) {
 				uart_status_sampled = false;          // 每拍重置，允许重新采样
+        timer_sampled = false;          // 新的一拍
 				//uart_status_for_cycle = ((rand() & 0x7) == 0) ? 1u : 0u;
+        // 本拍指令看到的寄存器值（提交前快照）
+        uint32_t cur_inst = top->debug_inst;   // 本拍真正要执行的指令
+				uint32_t preg[32];
+        for (int i = 0; i < 32; ++i) {
+            preg[i] = top->debug_regs[i];
+        }
 				top->clk = 0;
 				top->eval();
 
@@ -162,11 +202,36 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 				if ( top->debug_inst == 0x00100073u) {
 						program_halted = true;
 						break;
-				}
-				if (uart_status_sampled) {
+			 	} 
+			 	if  (uart_status_sampled) {
 						minirv_emu_set_uart_status(uart_status_for_cycle);
 				}
+         if  (timer_sampled){
+						minirv_emu_set_timer(timer_sample);
+				}
 				minirv_emu_step();
+        // 设备 load：用 NPC 已提交的结果覆盖 EMU 的 rd（讲义要求的做法）
+        { 
+            uint32_t inst = top->debug_inst;
+             if ((cur_inst & 0x7fu) == 0x03u) {              // opcode = LOAD
+                uint32_t rd  = (cur_inst >> 7)  & 0x1fu;
+                uint32_t rs1 = (cur_inst >> 15) & 0x1fu;
+                int32_t  imm = (int32_t)cur_inst >> 20;     // I 型立即数，符号扩展
+                uint32_t addr = preg[rs1] + (uint32_t)imm;
+
+                if (addr == 0x10000004u ||              // UART 状态
+                    addr == 0x20000000u ||              // 时钟低 32 位
+                    addr == 0x20000004u) {              // 时钟高 32 位
+                    minirv_emu_patch_reg(rd, top->debug_regs[rd]);
+                 }
+            }
+        }
+
+        // 设备 load：把 NPC 实际读到的结果抄进 EMU（讲义要求的做法）
+        //if (device_read_this_cycle && (top->debug_inst & 0x7fu) == 0x03u) {
+            //uint32_t rd = (top->debug_inst >> 7) & 0x1fu;
+            //minirv_emu_patch_reg(rd, top->debug_regs[rd]);
+        //}
 
 				minirv_emu_get_state(&ref_pc, ref_gpr);
 
@@ -203,7 +268,7 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 				}
 
 				cycle++;
-		}
+		} 
     // 6. 结束处理
     /*if (program_halted) {
         printf("--- ebreak detected! Program finished at cycle %d ---\n", cycle);

@@ -11,6 +11,11 @@ constexpr uint32_t RESET_PC = 0x80000000u;
 constexpr uint32_t MEM_SIZE = 0x08000000u;  // 128 MiB
 constexpr uint32_t UART_DATA = 0x10000000u;
 constexpr uint32_t UART_STATUS = 0x10000004u;
+constexpr uint32_t TIMER_LO = 0x20000000u;
+constexpr uint32_t TIMER_HI = 0x20000004u;
+
+static uint64_t timer_value = 0;
+
 
 struct RefState {
     uint32_t pc = RESET_PC;
@@ -41,6 +46,13 @@ static uint32_t load_le(uint32_t addr, unsigned nbytes) {
 //				std::fprintf(stderr, "[REF UART] pc=%08x addr=%08x value=%u\n",
 //						state.pc, addr, uart_status_value);
         return uart_status_value;
+		}
+
+		if (addr == TIMER_LO) {
+        return (uint32_t)(timer_value & 0xffffffffu);
+    }
+    if (addr == TIMER_HI) {
+        return (uint32_t)(timer_value >> 32);
     }
 
     uint32_t offset = 0;
@@ -108,6 +120,17 @@ void minirv_emu_init(const uint8_t *image, size_t image_size, uint32_t entry) {
 // 由 main.cpp 把 NPC 本次实际读到的状态值传进来。
 void minirv_emu_set_uart_status(uint32_t value) {
     uart_status_value = value;
+}
+
+void minirv_emu_set_timer(uint64_t value) {
+    timer_value = value;
+}
+
+void minirv_emu_patch_reg(uint32_t rd, uint32_t value) {
+    if (rd != 0 && rd < 32) {
+        state.x[rd] = value;
+    }
+    state.x[0] = 0;
 }
 
 void minirv_emu_step(void) {
