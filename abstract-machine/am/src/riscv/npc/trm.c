@@ -11,17 +11,16 @@ extern char _pmem_start;
 Area heap = RANGE(&_heap_start, PMEM_END);
 static const char mainargs[MAINARGS_MAX_LEN] = TOSTRING(MAINARGS_PLACEHOLDER); // defined in CFLAGS
 
-void putch(char c) {
-  volatile uint32_t *status = (volatile uint32_t *)0x10000004ul;
-  volatile char *data = (volatile char *)0x10000000ul;
+void putch(char ch) {
+    volatile uint8_t *uart_tx     = (volatile uint8_t *)0x10000000;
+    volatile uint8_t *uart_status = (volatile uint8_t *)0x10000004;
 
-  while ((*status & 1) == 0) {
-    // UART 未就绪，继续轮询
-  }
-
-  *data = c;
+    // 状态为 0 表示忙，持续轮询直到就绪
+    while ((*uart_status & 0x1) == 0) {
+        ;
+    }
+    *uart_tx = ch;
 }
-
 /*void halt(int code) {
   while (1);
 }*/

@@ -36,15 +36,17 @@ extern "C" {
         }
         memset(M, 0, MEM_SIZE); 
     }
-
+		bool uart_status_sampled = false;   // 本拍是否已经采样过
     int pmem_read(int raddr) { 
         if ((uint32_t)raddr == 0x10000004u) {
-						const uint32_t value = uart_status_for_cycle;
-//						fprintf(stderr, "[NPC UART] addr=%08x return=%u\n",
-//								(uint32_t)raddr, value);
-				return (int)value;
+						if (!uart_status_sampled) {
+                uart_status_for_cycle = ((rand() & 0x7) == 0) ? 1u : 0u;  // 12.5% 就绪
+                uart_status_sampled = true;
+            }
+						return (int)uart_status_for_cycle;
 				}
-				uint32_t offset = raddr & 0x7FFFFFFF; // 0x80000000 映射到 0
+
+				uint32_t offset = (uint32_t)raddr & 0x7fffffffu;
         if (offset >= MEM_SIZE - 3) return 0;
         return M[offset] | (M[offset+1] << 8) | (M[offset+2] << 16) | (M[offset+3] << 24);
     }
@@ -149,8 +151,8 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 		uint32_t ref_gpr[32] = {0};
 		bool diff_failed = false;
 		while (!program_halted && cycle < 200000000) {
+				uart_status_sampled = false;          // 每拍重置，允许重新采样
 				//uart_status_for_cycle = ((rand() & 0x7) == 0) ? 1u : 0u;
-				uart_status_for_cycle = 1u;  // 临时固定为就绪，验证 UART DiffTest
 				top->clk = 0;
 				top->eval();
 
@@ -161,7 +163,9 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 						program_halted = true;
 						break;
 				}
-				minirv_emu_set_uart_status(uart_status_for_cycle);
+				if (uart_status_sampled) {
+						minirv_emu_set_uart_status(uart_status_for_cycle);
+				}
 				minirv_emu_step();
 
 				minirv_emu_get_state(&ref_pc, ref_gpr);
