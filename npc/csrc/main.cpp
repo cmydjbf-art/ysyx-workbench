@@ -30,7 +30,6 @@ extern "C" {
     uint32_t device_read_value = 0;
 		uint64_t timer_sample = 0;
     bool     timer_sampled = false;
-    uint64_t sim_start_us = 0;
 		void minirv_emu_set_timer(uint64_t value);
     #define MEM_SIZE 0x8000000 // 128MB
     uint8_t *M = NULL;
@@ -39,14 +38,11 @@ extern "C" {
     bool     timer_prev_valid = false;
 
 
+    uint64_t g_sim_cycle = 0;
+    constexpr uint64_t CLOCK_FREQ = 100000000ull;   // 100 MHz
 
-
-    uint64_t get_time() {
-        struct timeval tv;
-        gettimeofday(&tv, NULL);
-        uint64_t now = (uint64_t)tv.tv_sec * 1000000ull + (uint64_t)tv.tv_usec;
-        if (sim_start_us == 0) sim_start_us = now;
-        return now - sim_start_us;
+    uint64_t get_time() {                            // 单位：us
+        return g_sim_cycle * 1000000ull / CLOCK_FREQ;
     }
 
     void init_mem() { 
@@ -184,6 +180,7 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 		uint32_t ref_gpr[32] = {0};
 		bool diff_failed = false;
 		while (!program_halted && cycle < 200000000) {
+        g_sim_cycle = (uint64_t)cycle;    // 每拍更新
 				uart_status_sampled = false;          // 每拍重置，允许重新采样
         timer_sampled = false;          // 新的一拍
 				//uart_status_for_cycle = ((rand() & 0x7) == 0) ? 1u : 0u;
