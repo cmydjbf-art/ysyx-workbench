@@ -1,3 +1,4 @@
+#include <cstdlib>      // getenv / atoll
 #include <sys/time.h>
 #include <string.h> 
 #include <nvboard.h>
@@ -148,8 +149,12 @@ printf("Successfully loaded %s (%zu bytes)\n", filename, read_bytes);
 // 用完全相同的镜像初始化参考 EMU
 minirv_emu_init(M, read_bytes, 0x80000000u);
     // 3. NVBoard 初始化
-    nvboard_bind_all_pins(top);
-    nvboard_init(0);
+    
+    bool enable_nvboard = (getenv("NPC_NVBOARD") != nullptr);
+    if (enable_nvboard) {
+        nvboard_bind_all_pins(top);
+        nvboard_init(0);
+    }
 
     // 4. 硬件复位
 // 硬件复位
@@ -175,12 +180,15 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
         cycle++;
     }*/
     // 5. 开始仿真
-    int cycle = 0;
 		uint32_t ref_pc = 0;
 		uint32_t ref_gpr[32] = {0};
 		bool diff_failed = false;
-		while (!program_halted && cycle < 200000000) {
-        g_sim_cycle = (uint64_t)cycle;    // 每拍更新
+    int64_t cycle = 0;                                  // 原来是 int
+    const char *env_max = getenv("NPC_MAX_CYCLE");
+    int64_t max_cycle = (env_max ? atoll(env_max) : 2000000000LL);
+
+    while (!program_halted && cycle < max_cycle) {
+        g_sim_cycle = (uint64_t)cycle;
 				uart_status_sampled = false;          // 每拍重置，允许重新采样
         timer_sampled = false;          // 新的一拍
 				//uart_status_for_cycle = ((rand() & 0x7) == 0) ? 1u : 0u;
@@ -222,7 +230,7 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
                     minirv_emu_patch_reg(rd, top->debug_regs[rd]);
                  }
             }
-        }
+				}
 
         // 设备 load：把 NPC 实际读到的结果抄进 EMU（讲义要求的做法）
         //if (device_read_this_cycle && (top->debug_inst & 0x7fu) == 0x03u) {
@@ -265,7 +273,7 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
 				}
 
 				cycle++;
-		} 
+		}  
     // 6. 结束处理
     /*if (program_halted) {
         printf("--- ebreak detected! Program finished at cycle %d ---\n", cycle);
@@ -284,7 +292,7 @@ minirv_emu_init(M, read_bytes, 0x80000000u);
             exit_code = 1; // 失败
         }
     } else {
-        printf("Simulation timeout at cycle %d\n", cycle);
+        printf("Simulation timeout at cycle %lld\n", (long long)cycle);
         printf("Last PC: 0x%08x, Last inst: 0x%08x\n", top->debug_pc, top->debug_inst);
         exit_code = 1; // 超时也是失败
     }
