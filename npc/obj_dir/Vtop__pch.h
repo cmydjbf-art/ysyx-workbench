@@ -16,6 +16,10 @@
 #endif
 #define VL_PCH_INCLUDED
 
+// In the model, declare the DPI export functions as exports, not imports
+#undef VL_API_IMPORT
+#define VL_API_IMPORT VL_API_EXPORT
+
 
 #include "verilated.h"
 #include "verilated_dpi.h"

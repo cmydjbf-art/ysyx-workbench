@@ -2,7 +2,14 @@
 // DESCRIPTION: Verilator output: Model implementation (design independent parts)
 
 #include "Vtop__pch.h"
-#include "verilated_fst_c.h"
+#include "verilated_rtmd.h"
+
+extern const VlRtmdActSetRow* const Vtop__RtmdActSetTable[];
+extern const VlRtmdDataTypeRow* const Vtop__RtmdDataTypeTable[];
+extern const VlRtmdGlobalSymRow* const Vtop__RtmdGlobalTable[];
+extern const VlRtmdHierRow* const Vtop__RtmdHierTable[];
+extern const VlRtmdVarTypeRow* const Vtop__RtmdVarTypeTable[];
+
 
 //============================================================
 // Constructors
@@ -16,6 +23,9 @@ Vtop::Vtop(VerilatedContext* _vcontextp__, const char* _vcname__, bool _vcisRoot
     , m_evalLoop{*this, /*convergeLimit:*/ 10000}
     , clk{vlSymsp->vlInst.TOP.__VprimaryPorts.clk}
     , rst{vlSymsp->vlInst.TOP.__VprimaryPorts.rst}
+    , inst_retired{vlSymsp->vlInst.TOP.__VprimaryPorts.inst_retired}
+    , led{vlSymsp->vlInst.TOP.__VprimaryPorts.led}
+    , halted{vlSymsp->vlInst.TOP.__VprimaryPorts.halted}
     , debug_pc{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_pc}
     , debug_inst{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_inst}
     , debug_r1{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r1}
@@ -26,13 +36,28 @@ Vtop::Vtop(VerilatedContext* _vcontextp__, const char* _vcname__, bool _vcisRoot
     , debug_r10{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r10}
     , debug_r11{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_r11}
     , debug_regs{vlSymsp->vlInst.TOP.__VprimaryPorts.debug_regs}
-    , led{vlSymsp->vlInst.TOP.__VprimaryPorts.led}
     , rootp{&(vlSymsp->vlInst.TOP)}
 {
+    // Initialize RTMD
+    VlRtmd* const rtmdp = new VlRtmd;
+    rtmdp->m_modelp = this;
+    rtmdp->m_symsp = vlSymsp;
+    rtmdp->m_activityFlagsp = vlSymsp->vlInst.TOP.__Vactivity.data();
+    rtmdp->m_actSetsTabp = Vtop__RtmdActSetTable[0];
+    rtmdp->m_opt.m_trace = true;
+    rtmdp->m_opt.m_traceParallel = false;
+    rtmdp->m_opt.m_traceStructs = false;
+    rtmdp->m_opt.m_traceUnderscore = false;
+    rtmdp->m_opt.m_traceMaxArray = 32;
+    rtmdp->m_opt.m_traceMaxWidth = 4096;
+    rtmdp->m_chunkShift = 14;
+    rtmdp->m_dataTypesTabpp = Vtop__RtmdDataTypeTable;
+    rtmdp->m_globalSymsTabpp = Vtop__RtmdGlobalTable;
+    rtmdp->m_hierTabpp = Vtop__RtmdHierTable;
+    rtmdp->m_varTypesTabpp = Vtop__RtmdVarTypeTable;
+    m_rtmdp = rtmdp;
     // Register model with the context
     contextp()->addModel(this);
-    contextp()->traceBaseModelCbAdd(
-        [this](VerilatedTraceBaseC* tfp, int levels, int options) { traceBaseModel(tfp, levels, options); });
 }
 
 Vtop::Vtop(const char* _vcname__)
@@ -82,7 +107,11 @@ void Vtop::evalBegin() {
     // Debug assertions
     Vtop___024root___eval_debug_assertions(&(vlSymsp->vlInst.TOP));
 #endif  // VL_DEBUG
-    vlSymsp->__Vm_activity = true;
+    if (m_didDump) {
+        m_didDump = false;
+        vlSymsp->vlInst.TOP.__Vactivity.fill(0);
+    }
+    vlSymsp->vlInst.TOP.__Vactivity[0] = 1;
     vlSymsp->__Vm_deleter.deleteAll();
 }
 
@@ -197,43 +226,4 @@ unsigned Vtop::threads() const { return 1; }
 void Vtop::prepareClone() const { contextp()->prepareClone(); }
 void Vtop::atClone() const {
     contextp()->threadPoolpOnClone();
-}
-std::unique_ptr<VerilatedTraceConfig> Vtop::traceConfig() const {
-    return std::unique_ptr<VerilatedTraceConfig>{new VerilatedTraceConfig{false}};
-};
-
-//============================================================
-// Trace configuration
-
-void Vtop___024root__trace_decl_types(VerilatedFst* tracep);
-
-void Vtop___024root__trace_init_top(Vtop___024root* vlSelf, VerilatedFst* tracep);
-
-VL_ATTR_COLD static void trace_init(void* voidSelf, VerilatedFst* tracep, uint32_t code) {
-    // Callback from tracep->open()
-    Vtop___024root* const __restrict vlSelf VL_ATTR_UNUSED = static_cast<Vtop___024root*>(voidSelf);
-    Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    if (!vlSymsp->_vm_contextp__->calcUnusedSigs()) {
-        VL_FATAL_MT(__FILE__, __LINE__, __FILE__,
-            "Turning on wave traces requires Verilated::traceEverOn(true) call before time 0.");
-    }
-    vlSymsp->__Vm_baseCode = code;
-    tracep->pushPrefix(vlSymsp->name(), VerilatedTracePrefixType::SCOPE_MODULE);
-    Vtop___024root__trace_decl_types(tracep);
-    Vtop___024root__trace_init_top(vlSelf, tracep);
-    tracep->popPrefix();
-}
-
-VL_ATTR_COLD void Vtop___024root__trace_register(Vtop___024root* vlSelf, VerilatedFst* tracep);
-
-VL_ATTR_COLD void Vtop::traceBaseModel(VerilatedTraceBaseC* tfp, int levels, int options) {
-    (void)levels; (void)options;
-    VerilatedFstC* const stfp = dynamic_cast<VerilatedFstC*>(tfp);
-    if (VL_UNLIKELY(!stfp)) {
-        vl_fatal(__FILE__, __LINE__, __FILE__,"'Vtop::trace()' called on non-VerilatedFstC object;"
-            " use --trace-fst with VerilatedFst object, and --trace-vcd with VerilatedVcd object");
-    }
-    stfp->spTrace()->addModel(this);
-    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->vlInst.TOP), name(), false, 120);
-    Vtop___024root__trace_register(&(vlSymsp->vlInst.TOP), stfp->spTrace());
 }

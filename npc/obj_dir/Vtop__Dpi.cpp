@@ -11,6 +11,10 @@
 // or 2. Compile all __Dpi.cpp files in the same compiler run,
 //       and #ifdefs already inserted here will sort everything out.
 
+// In the model, declare the DPI export functions as exports, not imports
+#undef VL_API_IMPORT
+#define VL_API_IMPORT VL_API_EXPORT
+
 #include "Vtop__Dpi.h"
 #include "Vtop.h"
 

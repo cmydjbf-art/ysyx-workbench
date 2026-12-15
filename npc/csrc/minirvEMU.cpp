@@ -307,7 +307,6 @@ void minirv_emu_step(void) {
     case 0x73:  // SYSTEM: 先处理当前仿真使用的 EBREAK
         if (inst == 0x00100073u) {
             state.halted = true;
-						state.pc = pc;
         } else {
             goto illegal_instruction;
         }

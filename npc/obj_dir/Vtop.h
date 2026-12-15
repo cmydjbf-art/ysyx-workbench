@@ -13,7 +13,6 @@
 
 class Vtop__Syms;
 class Vtop___024root;
-class VerilatedFstC;
 
 // This class is the main interface to the Verilated model
 class alignas(VL_CACHE_LINE_BYTES) Vtop VL_NOT_FINAL : public VerilatedModel {
@@ -35,6 +34,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop VL_NOT_FINAL : public VerilatedModel {
     // propagate new values into/out from the Verilated model.
     VL_IN8(&clk,0,0);
     VL_IN8(&rst,0,0);
+    VL_OUT8(&inst_retired,0,0);
+    VL_OUT16(&led,15,0);
+    VL_OUT8(&halted,0,0);
     VL_OUT(&debug_pc,31,0);
     VL_OUT(&debug_inst,31,0);
     VL_OUT(&debug_r1,31,0);
@@ -45,7 +47,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop VL_NOT_FINAL : public VerilatedModel {
     VL_OUT(&debug_r10,31,0);
     VL_OUT(&debug_r11,31,0);
     VL_OUTW(&debug_regs,1023,0,32);
-    VL_OUT16(&led,15,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.
@@ -100,7 +101,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop VL_NOT_FINAL : public VerilatedModel {
     /// Re-init after cloning the model at the process level (e.g. fork in Linux)
     /// Re-allocate necessary resources. Called after cloning.
     void atClone() const;
-    std::unique_ptr<VerilatedTraceConfig> traceConfig() const override final;
   private:
 
     // Internal functions - the model's evaluation entry points
@@ -124,9 +124,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop VL_NOT_FINAL : public VerilatedModel {
     void dumpTriggersNba() override final;
     void dumpTriggersObs() override final;
     void dumpTriggersReact() override final;
-
-    // Internal functions - trace registration
-    void traceBaseModel(VerilatedTraceBaseC* tfp, int levels, int options);
 };
 
 #endif  // guard
